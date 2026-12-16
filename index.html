@@ -184,6 +184,87 @@ html[dir=ltr] .motes{transform:scaleX(-1)}html[dir=ltr] .glow{left:auto;right:6%
 .paused .glow,.paused .motes i{animation-play-state:paused}
 @supports (animation-timeline:scroll()){.kv{animation:kv 2.4s cubic-bezier(.2,.7,.2,1) both,drift linear both;animation-timeline:auto,scroll();animation-range:normal,0 100vh}@keyframes drift{to{translate:0 14%}}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.js .intro .rv{transform:none}.swoosh path{stroke-dashoffset:0}.motes,.glow{display:none}.js .close .sprout path{stroke-dashoffset:0}}
+/* ---------- donation window ---------- */
+html[dir=rtl] @media(max-width:820px){html[dir=rtl] }
+.steps{display:flex;gap:6px;list-style:none;margin:12px 0 0;padding:0}
+.steps li{height:4px;flex:1;max-width:64px;border-radius:4px;background:rgba(246,241,231,.14);transition:background .3s}
+.steps li.on{background:var(--gold)}
+.pbody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:22px var(--px) 12px;outline:none}
+.pstep[hidden]{display:none}
+.amts{border:0;margin:0 0 22px;padding:0}
+.amts legend,.grid span{display:block;font-size:15px;color:var(--mute);margin-bottom:8px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chip{min-height:52px;border-radius:12px;border:1px solid rgba(246,241,231,.2);background:rgba(246,241,231,.04);color:var(--cream);font:900 19px Gipsy,Rubik,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+html[lang=en] .chip{font-family:Rubik,sans-serif;font-weight:800}
+.chip:hover{border-color:rgba(246,241,231,.45)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1A1405}
+.other{display:flex;align-items:center;gap:8px;margin-top:10px;border:1px solid rgba(246,241,231,.25);border-radius:12px;padding:0 14px;min-height:52px;background:rgba(0,0,0,.18)}
+.other[hidden]{display:none}
+.other span:first-child{color:var(--mute);font-size:15px;white-space:nowrap}
+.other input{flex:1;min-width:0;background:none;border:0;color:var(--cream);font:900 22px Gipsy,Rubik,sans-serif;outline:none;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid .full{grid-column:1/-1}
+.grid input{width:100%;min-height:50px;border-radius:12px;border:1px solid rgba(246,241,231,.22);background:rgba(0,0,0,.18);color:var(--cream);font:16px Rubik,system-ui,sans-serif;padding:0 14px}
+.grid input:focus{outline:none;border-color:var(--gold)}
+.grid input[aria-invalid=true]{border-color:#e9735f}
+.err{color:#f19a88;font-size:15px;margin:12px 0 0;min-height:1em}
+.sum{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid rgba(246,241,231,.08)}
+.sum span{color:var(--mute);font-size:15px}
+.sum b{font:900 30px Gipsy,Rubik,sans-serif;color:var(--cream);font-variant-numeric:tabular-nums}
+.link{all:unset;cursor:pointer;color:var(--gold2);font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.framewrap{position:relative;border-radius:14px;background:#fff;overflow:hidden;min-height:120px}
+.framewrap iframe{display:block;width:100%;height:0;border:0}
+.wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:#556;font:15px Rubik,sans-serif}
+.wait[hidden]{display:none}
+.secure{display:flex;gap:8px;align-items:flex-start;color:var(--mute);font-size:14px;margin:12px 0 0;line-height:1.5}
+.secure svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--gold)}
+.thanks{text-align:center;padding:18px 0 8px}
+.thanks .grow{width:72px;height:72px;color:var(--sprout);display:block;margin:0 auto 10px}
+.thanks .grow path{stroke-dasharray:60;stroke-dashoffset:60;animation:grow 1.4s cubic-bezier(.16,1,.3,1) forwards}
+.thanks .grow path:nth-child(2){animation-delay:.35s}.thanks .grow path:nth-child(3){animation-delay:.55s}
+@keyframes grow{to{stroke-dashoffset:0}}
+.thanks h3{margin:0;font-size:clamp(30px,5vw,42px);line-height:1.1;color:var(--gold);text-wrap:balance}
+.tyb{color:var(--cream);font-size:18px;margin:14px auto 0;max-width:40ch;text-wrap:balance}
+.tys{color:var(--mute);font-size:16px;margin:22px auto 0;max-width:40ch;text-wrap:balance}
+.thanks .acts{margin-top:16px}
+#pfoot[hidden]{display:none}
+#pfoot .btn{flex:1;max-width:340px}
+#pfoot .btn[hidden],#pfoot .sb[hidden]{display:none}
+.btn[disabled]{opacity:.6;cursor:progress}
+@media(max-width:600px){.chip{font-size:17px}.grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.thanks .grow path{stroke-dashoffset:0}}
+#err1:not(:empty){position:sticky;bottom:-12px;background:var(--forest);padding:10px 0;margin:0}
+.thanks .link{margin-top:22px;display:inline-block;color:var(--mute)}
+#s2 .sum{display:none}
+#pend[hidden]{display:none}
+.framewrap{background:#fff}
+@media(max-width:600px){
+ #pay .dlg-h{padding:16px var(--px) 12px}
+ #pay .dlg-h h2{font-size:26px}
+ #pay .steps{margin-top:8px}
+ #pay .pbody{padding:14px var(--px) 8px}
+ #pay .amts{margin-bottom:14px}
+ #pay .amts legend,#pay .grid span{font-size:14px;margin-bottom:5px}
+ #pay .chips{gap:6px}
+ #pay .chip{min-height:46px;font-size:16px}
+ #pay .other{min-height:46px;margin-top:8px}
+ #pay .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #pay .grid input{min-height:46px;padding:0 12px}
+ #pay .dlg-acts{padding-top:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+}
+#pay .grid input[dir=ltr]{text-align:start}
+html[dir=rtl] #pay .grid input[dir=ltr]{text-align:right}
+.framewrap{padding:10px 8px 4px}
+#pay .secure{font-family:Rubik,system-ui,sans-serif}
+.amth{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.amth legend{float:none;margin:0!important;padding:0}
+.curs{display:inline-flex;border:1px solid rgba(246,241,231,.22);border-radius:999px;padding:2px;direction:ltr}
+.curs button{all:unset;cursor:pointer;min-width:34px;height:28px;display:grid;place-items:center;border-radius:999px;font:600 15px Rubik,sans-serif;color:var(--mute)}
+.curs button[aria-pressed=true]{background:var(--cream);color:#121826}
+.curs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chip{white-space:nowrap;padding:0 4px}
+@media(max-width:380px){#pay .chip{font-size:15px}#pay .chips{gap:5px}}
 </style>
 </head>
 <body>
@@ -208,7 +289,7 @@ html[dir=ltr] .motes{transform:scaleX(-1)}html[dir=ltr] .glow{left:auto;right:6%
   <div class="rv cta" id="give">
    <a class="btn donate" href="#"><span data-t="btn">לתרומה מאובטחת</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></a>
    <div class="goal"><b>2,000,000 ₪</b><span data-t="goal">יעד הקמפיין</span></div>
-   <p class="note" data-t="note">התשלום מתבצע באתר המאובטח של נדרים פלוס, וקבלה נשלחת אליכם במייל.</p>
+   <p class="note" data-t="note">התשלום מאובטח על ידי נדרים פלוס, ואישור נשלח אליכם במייל.</p>
   </div>
  </div>
  </div>
@@ -229,6 +310,61 @@ html[dir=ltr] .motes{transform:scaleX(-1)}html[dir=ltr] .glow{left:auto;right:6%
   </div>
   <div id="fulltext" tabindex="-1" autofocus></div>
   <div class="dlg-acts"><a class="btn donate" href="#"><span data-t="btn">לתרומה מאובטחת</span></a><button class="sb" type="button" data-close data-t="back">חזרה</button></div>
+ </div>
+</dialog>
+
+<dialog id="pay" aria-labelledby="payh">
+ <div class="dlg">
+  <div class="dlg-h">
+   <button class="x" type="button" data-pclose><span class="sr" data-t="closebtn">סגירה</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+   <h2 id="payh" data-t="payh">תרומה</h2>
+   <ol class="steps" aria-hidden="true"><li data-s="1"></li><li data-s="2"></li><li data-s="3"></li></ol>
+  </div>
+
+  <div class="pbody" id="pbody" tabindex="-1" autofocus>
+   <!-- step 1: amount and donor details -->
+   <form id="s1" class="pstep" novalidate>
+    <fieldset class="amts">
+     <div class="amth"><legend data-t="amtq">סכום התרומה</legend><div class="curs" id="curs" role="group" aria-label="מטבע / Currency"><button type="button" data-c="1" aria-pressed="true">₪</button><button type="button" data-c="2" aria-pressed="false">$</button></div></div>
+     <div class="chips" id="chips"></div>
+     <label class="other" id="otherWrap" hidden><span data-t="other">סכום אחר</span><span class="cur">₪</span><input id="otherAmt" inputmode="numeric" enterkeyhint="done" pattern="[0-9]*" autocomplete="off"></label>
+    </fieldset>
+    <div class="grid">
+     <label class="full"><span data-t="fn">שם מלא</span><input id="fn" autocomplete="name" enterkeyhint="next" required></label>
+     <label><span data-t="ph">טלפון נייד</span><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" enterkeyhint="next"></label>
+     <label><span data-t="ml">אימייל</span><input id="ml" type="email" autocomplete="email" dir="ltr" enterkeyhint="go" required></label>
+    </div>
+    <p class="err" id="err1" role="alert"></p>
+   </form>
+
+   <!-- step 2: Nedarim Plus secure card form -->
+   <div id="s2" class="pstep" hidden>
+    <div class="sum"><span data-t="sumlbl">סכום לתרומה</span><b id="sumAmt"></b><button type="button" class="link" id="edit" data-t="edit">שינוי</button></div>
+    <div class="framewrap">
+     <p class="wait" id="waitFrame" data-t="loading">טוען את טופס התשלום המאובטח…</p>
+     <iframe id="nedarim" title="Nedarim Plus" allow="payment" scrolling="no"></iframe>
+    </div>
+    <p class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-t="secure">פרטי האשראי מוזנים ישירות במערכת המאובטחת של נדרים פלוס ולא נשמרים אצלנו.</span></p>
+    <p class="secure" id="pend" hidden><span data-t="pend"></span></p>
+    <p class="err" id="err2" role="alert"></p>
+   </div>
+
+   <!-- step 3: thank you -->
+   <div id="s3" class="pstep thanks" hidden>
+    <svg class="grow" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 44V22"/><path d="M24 26c0-8-6-12-14-12 0 8 6 12 14 12z"/><path d="M24 22c0-9 6-14 15-14 0 9-6 14-15 14z"/><path d="M12 44h24"/></svg>
+    <h3 id="tyh"></h3>
+    <p class="tyb" id="tyb"></p>
+    <p class="tys" data-t="tys">עכשיו עזרו לנו להגיע לעוד תורמים: שלחו את הדף לחברים, לקבוצה או למשפחה.</p>
+    <div class="acts"><button class="sb" type="button" id="tyCopy"><span data-t="cp">העתקת קישור</span></button><button class="sb" type="button" id="tyShare" hidden><span data-t="ns">שיתוף</span></button></div>
+    <p><button type="button" class="link" data-pclose data-t="tyback">חזרה לאתר</button></p>
+   </div>
+  </div>
+
+  <div class="dlg-acts" id="pfoot">
+   <button class="btn" type="button" id="next"><span data-t="next">המשך לתשלום</span></button>
+   <button class="btn" type="button" id="paybtn" hidden><span id="paylbl"></span></button>
+   <button class="sb" type="button" data-pclose id="pback"><span data-t="back">חזרה</span></button>
+  </div>
  </div>
 </dialog>
 
@@ -261,12 +397,12 @@ he:{dir:'rtl',more:'לסיפור המלא',fullh:'הסיפור המלא',closebt
 lead:'משפחה שבמשך שנים נתנה בנדיבות מכספה, מזמנה ומליבה לכל מי שהיה צריך, זקוקה היום לעזרתנו.',btn:'לתרומה מאובטחת',goal:'יעד הקמפיין',storyh:'הסיפור',
 story:["לא פשוט לנו לפנות ולבקש עזרה, אבל היום אנחנו עושים את זה בשביל ההורים שלנו.", "לפני כשלוש שנים, בעקבות כספים משמעותיים שלא שולמו להם, קשיים תזרימיים והתחייבויות כספיות, הם נקלעו למשבר כלכלי קשה.", "היום הבית שלהם מעוקל ונמצא בתהליך מכירה, וגם לאחר מימוש כלל הנכסים יישארו חובות כבדים שאין באפשרותם לכסות.", "הצורך המיידי עומד על שני מיליון שקלים לכיסוי החובות הדחופים שלא יכוסו ממימוש הנכסים."],
 k:'במשך שנים הם פתחו את הלב ואת היד למען אחרים. עכשיו תורנו. יחד נעניק להם הזדמנות אמיתית להתחיל מחדש.',
-note:'התשלום מתבצע באתר המאובטח של נדרים פלוס, וקבלה נשלחת אליכם במייל.',closeh:'יד ביד, נקים מחדש.',shareh:'עזרו לנו להגיע לעוד תורמים',sharep:'כל שיתוף מגיע למישהו שעוד לא שמע. שלחו את הדף לקבוצה אחת בוואטסאפ, וזה כבר עוזר.',wa:'שיתוף בוואטסאפ',cp:'העתקת קישור',cpok:'הקישור הועתק',ns:'שיתוף',msg:'להקים מחדש. קמפיין חירום למשפחה שנתנה לכולם. אפשר לתרום ולשתף כאן:',foot:'להקים מחדש • קמפיין חירום',title:'להקים מחדש · קמפיין חירום'},
+note:'התשלום מאובטח על ידי נדרים פלוס, ואישור נשלח אליכם במייל.',closeh:'יד ביד, נקים מחדש.',shareh:'עזרו לנו להגיע לעוד תורמים',sharep:'כל שיתוף מגיע למישהו שעוד לא שמע. שלחו את הדף לקבוצה אחת בוואטסאפ, וזה כבר עוזר.',wa:'שיתוף בוואטסאפ',cp:'העתקת קישור',cpok:'הקישור הועתק',ns:'שיתוף',msg:'להקים מחדש. קמפיין חירום למשפחה שנתנה לכולם. אפשר לתרום ולשתף כאן:',foot:'להקים מחדש • קמפיין חירום',title:'להקים מחדש · קמפיין חירום'},
 en:{dir:'ltr',more:'Read the full story',fullh:'The full story',closebtn:'Close',back:'Back',full:["It is not easy for us to reach out and ask for help, but today we are doing it for our parents.", "For years our parents were always on the giving side. They reached out to anyone who needed help and gave generously of their money, their time and their hearts.", "About three years ago, after significant sums owed to them were never paid, together with cash-flow difficulties and financial commitments, they fell into a severe financial crisis.", "For three years they did everything they could to get out of the crisis on their own, without turning to the public or asking for help. We, their children, together with family, close friends and good people, also stepped in and tried to help as much as we could. Despite all of these efforts, we realised that the scale of the crisis calls for a broad, organised effort, and that we cannot face it alone.", "Today their home has been seized and is being sold, and even after every asset is sold, heavy debts will remain that they have no way to cover.", "This is no longer only about money. These hard years are taking a heavy toll on our parents' physical and mental health, and their wellbeing and safety are at risk. The need for help is immediate.", "The immediate need is two million shekels, to cover the urgent debts that the sale of the assets will not.", "Out of a wish to protect our parents' dignity and privacy, we have chosen to run this campaign anonymously.", "More than anything, we want to see our parents living in peace again, without fear and without constant worry.", "We are asking you to help us give them that chance.", "Every donation and every share brings us closer to the goal.", "Thank you from the bottom of our hearts to everyone who chooses to be there for us and for our parents."],kick:'Emergency campaign',s1:'',s2:'',
 lead:'For years this family gave generously of their money, their time and their hearts to anyone in need. Today they need our help.',btn:'Donate securely',goal:'campaign goal',storyh:'Their story',
 story:["It is not easy for us to reach out and ask for help, but today we are doing it for our parents.", "About three years ago, after significant sums owed to them were never paid, together with cash-flow difficulties and financial commitments, they fell into a severe financial crisis.", "Today their home has been seized and is being sold, and even after every asset is sold, heavy debts will remain that they have no way to cover.", "The immediate need is two million shekels, to cover the urgent debts that the sale of the assets will not."],
 k:'For years they opened their hearts and hands to others. Now it is our turn. Together we can give them a real chance to start again.',
-note:'Payment is made on the secure Nedarim Plus site, and a receipt is emailed to you.',closeh:'Hand in hand, we will rebuild.',shareh:'Help us reach more donors',sharep:'Every share reaches someone who has not heard yet. Send this page to one WhatsApp group, and that already helps.',wa:'Share on WhatsApp',cp:'Copy link',cpok:'Link copied',ns:'Share',msg:'Rise Again. An emergency campaign for a family that gave to everyone. Donate and share here:',foot:'Rise Again • Emergency campaign',title:'Rise Again · Emergency campaign'}
+note:'Payments are secured by Nedarim Plus, and a confirmation is emailed to you.',closeh:'Hand in hand, we will rebuild.',shareh:'Help us reach more donors',sharep:'Every share reaches someone who has not heard yet. Send this page to one WhatsApp group, and that already helps.',wa:'Share on WhatsApp',cp:'Copy link',cpok:'Link copied',ns:'Share',msg:'Rise Again. An emergency campaign for a family that gave to everyone. Donate and share here:',foot:'Rise Again • Emergency campaign',title:'Rise Again · Emergency campaign'}
 };
 document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -298,6 +434,76 @@ const URL0='https://lehakimmehadash.github.io/Landing-Page/';
 const pageUrl=()=>URL0+(L==='en'?'#en':'');
 $('#cp').addEventListener('click',async()=>{const b=$('#cp'),sp=b.querySelector('span');try{await navigator.clipboard.writeText(pageUrl());b.classList.add('ok');sp.textContent=T[L].cpok;setTimeout(()=>{b.classList.remove('ok');sp.textContent=T[L].cp},2200)}catch(e){prompt('',pageUrl())}});
 if(navigator.share){const n=$('#ns');n.hidden=false;n.addEventListener('click',()=>navigator.share({title:T[L].title,text:T[L].msg,url:pageUrl()}).catch(()=>{}))}
+/* ---------- donation window: Nedarim Plus iframe (test copy) ---------- */
+/* Method 3 (StartPayment, direct injection). TEST uses Nedarim's public test institution (no real charge).
+   To go live: TEST=false and paste the ApiValid text from "API keys" in the Nedarim Plus account. */
+const TEST=false;
+const NEDARIM=TEST?{mosad:'0',apiValid:'j+iyEFN3bE'}:{mosad:'4002045',apiValid:'eYLyJ6MSkN'};
+const FRAME='https://www.matara.pro/nedarimplus/iframe/v3/';
+const AMTS=[180,500,1800];
+const PT={
+ he:{payh:'תרומה',amtq:'סכום התרומה',other:'סכום אחר',otherChip:'אחר',fn:'שם מלא',ph:'טלפון נייד (לא חובה)',ml:'אימייל',next:'המשך לתשלום',sumlbl:'סכום לתרומה',edit:'שינוי',loading:'טוען את טופס התשלום המאובטח…',secure:'התשלום מתבצע במערכת המאובטחת של נדרים פלוס: אשראי, Google Pay, ביט או העברה בנקאית. פרטי התשלום לא נשמרים אצלנו.',pay:a=>`תרומה של ${a} ₪`,paying:'מעבד את התרומה…',
+  e_amt:'נא לבחור סכום',e_fn:'נא למלא שם מלא',e_ph:'מספר הטלפון לא תקין',e_ml:'נא למלא כתובת אימייל תקינה',e_tz:'מספר תעודת הזהות לא תקין',e_key:'מצב ניסיון: חסר קוד האימות של נדרים פלוס, לכן התשלום לא נשלח.',
+  tyh:n=>`${n}, תודה שהצטרפתם למשפחה שלנו.`,tyb:a=>`התרומה שלכם בסך ${a} התקבלה. אישור יישלח אליכם במייל.`,tys:'עכשיו עזרו לנו להגיע לעוד תורמים: שלחו את הדף לחברים, לקבוצה או למשפחה.',
+  test:'עותק ניסיון, מחובר לתשלום האמיתי: כל תרומה כאן מחייבת באמת.',pend:'ממתינים לאישור התשלום…',demo:'הצגת מסך התודה',tyback:'חזרה לאתר'},
+ en:{payh:'Donate',amtq:'Donation amount',other:'Other amount',otherChip:'Other',fn:'Full name',ph:'Mobile (optional)',ml:'Email',next:'Continue to payment',sumlbl:'Your donation',edit:'Change',loading:'Loading the secure payment form…',secure:'Payment runs in the secure Nedarim Plus system: card, Google Pay, Bit or bank transfer. We never store your payment details.',pay:a=>`Donate ₪${a}`,paying:'Processing your donation…',
+  e_amt:'Please choose an amount',e_fn:'Please enter your full name',e_ph:'That phone number is not valid',e_ml:'Please enter a valid email',e_tz:'That ID number is not valid',e_key:'Test mode: the Nedarim Plus validation code is missing, so no payment was sent.',
+  tyh:n=>`${n}, thank you for joining our family.`,tyb:a=>`Your donation of ${a} has been received. A confirmation is on its way to your email.`,tys:'Now help us reach more donors: send this page to friends, a group or family.',
+  test:'Test copy, connected to real payments: donations here are charged.',pend:'Waiting for the payment to be confirmed…',demo:'Show the thank-you screen',tyback:'Back to the site'}
+};
+Object.keys(PT).forEach(l=>Object.entries(PT[l]).forEach(([k,v])=>{if(typeof v==='string'&&!(k in T[l]))T[l][k]=v}));
+const pd=$('#pay'),fr=$('#nedarim');let amt=180,step=1,frameReady=false,cur=0;
+const money=n=>cur===2?'$'+fmt(n):(L==='en'?'₪'+fmt(n):fmt(n)+' ₪');
+function curUI(){$$('#curs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===cur));const c=$('#otherWrap .cur');if(c)c.textContent=cur===2?'$':'₪';chips()}
+$('#curs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.c;curUI()});
+const fmt=n=>Number(n).toLocaleString('en-US');
+const P=()=>PT[L];
+function chips(){
+ $('#chips').innerHTML=AMTS.map(a=>`<button type="button" class="chip" data-a="${a}" aria-pressed="${amt===a}">${money(a)}</button>`).join('')+`<button type="button" class="chip" data-a="other" aria-pressed="${!$('#otherWrap').hidden}">${P().otherChip}</button>`;
+}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+ if(b.dataset.a==='other'){$('#otherWrap').hidden=false;amt=0;chips();$('#otherAmt').focus()}else{amt=+b.dataset.a;$('#otherWrap').hidden=true;chips()}});
+$('#otherAmt').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');amt=+e.target.value||0});
+function setStep(n){step=n;['s1','s2','s3'].forEach((id,i)=>$('#'+id).hidden=i!==n-1);
+ $$('.steps li').forEach((li,i)=>li.classList.toggle('on',i<n));
+ $('#next').hidden=n!==1;$('#paybtn').hidden=true;$('#pfoot').hidden=n!==1;$('#pbody').scrollTop=0}
+function validTZ(id){id=String(id).trim();if(!/^\d{5,9}$/.test(id))return false;id=id.padStart(9,'0');let s=0;for(let i=0;i<9;i++){let d=+id[i]*((i%2)+1);s+=d>9?d-9:d}return s%10===0}
+function check(){const p=P(),err=[];const f=k=>$('#'+k);['fn','ph','ml'].forEach(k=>f(k).removeAttribute('aria-invalid'));
+ if(!amt)err.push(p.e_amt);
+ if(!f('fn').value.trim()){err.push(p.e_fn);f('fn').setAttribute('aria-invalid','true')}
+ if(f('ph').value.trim()&&f('ph').value.replace(/\D/g,'').length<9){err.push(p.e_ph);f('ph').setAttribute('aria-invalid','true')}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f('ml').value.trim())){err.push(p.e_ml);f('ml').setAttribute('aria-invalid','true')}
+ $('#err1').textContent=err[0]||'';if(err.length){const bad=$('#s1 [aria-invalid=true]');if(bad){bad.focus({preventScroll:true});bad.scrollIntoView({block:'center',behavior:'smooth'})}else $('#pbody').scrollTop=0}return !err.length}
+let srcSet=false,queued=null,payMethod='',frameLang='',busy=false,done=false;
+/* the iframe src is set once; it is only re-set when the donor switched language before any payment started */
+function loadFrameOnce(){if(srcSet&&(frameLang===L||busy))return;srcSet=true;frameLang=L;frameReady=false;$('#waitFrame').hidden=false;fr.style.height='0px';fr.src=FRAME+'?language='+(L==='en'?'en':'he')}
+function nm(){const w=$('#fn').value.trim().split(/\s+/);return[w[0]||'',w.slice(1).join(' ')]}
+function normPhone(v){v=v.replace(/\D/g,'');if(v.startsWith('972'))v='0'+v.slice(3);return v}
+function payload(){const v={Mosad:NEDARIM.mosad,ApiValid:NEDARIM.apiValid,PaymentType:'Ragil',Currency:String(cur),Amount:String(amt),Tashlumim:'1',
+ FirstName:nm()[0],LastName:nm()[1],Phone:normPhone($('#ph').value),Zeout:'',Street:'',City:'',Mail:$('#ml').value.trim(),
+ Groupe:'',Comment:'להקים מחדש - אתר',Param1:'',Param2:'RA-'+L+'-'+Date.now(),ForceUpdateMatching:'1',ThirdPartyReceipt:'',CallBack:'',CallBackMailError:'',Day:'',StartFrom:'',Tokef:''};if(L==='en')v.ButtonText='Donate';return v}
+function send(){const v=payload();if(frameReady){fr.contentWindow.postMessage({Name:'StartPayment',Value:v},'*');queued=null}else queued=v}
+/* one listener for the page's whole life (Nedarim: never register twice) */
+window.addEventListener('message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(_){}if(!/(^|\.)matara\.pro$/.test(h))return;const d=e.data||{};
+ if(d.Name==='Ready'){frameReady=true;if(queued)send()}
+ else if(d.Name==='Height'){fr.style.height=(parseInt(d.Value)+15)+'px';$('#waitFrame').hidden=true}
+ else if(d.Name==='Back'){setStep(1)}
+ else if(d.Name==='PaymentMethod'){busy=true}
+ else if(d.Name==='PendingTransaction'){busy=true;$('#err2').textContent='';$('#pend').hidden=false}
+ else if(d.Name==='TransactionResponse'){const v=d.Value||{};$('#pend').hidden=true;
+  if(v.Status==='Error'){$('#err2').textContent=v.Message||'Error'}else{payMethod=v.PaymentMethod||'';busy=false;done=true;thanks()}}});
+$('#s1').addEventListener('submit',e=>{e.preventDefault();$('#next').click()});
+$('#s1').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();$('#next').click()}});
+$('#next').addEventListener('click',()=>{if(!check())return;$('#err2').textContent='';$('#pend').hidden=true;setStep(2);loadFrameOnce();send()});
+function thanks(){const p=P();$('#tyh').textContent=p.tyh(nm()[0]||(L==='en'?'Friend':'חברים'));$('#tyb').textContent=p.tyb(money(amt||180));setStep(3)}
+function openPay(){if(!cur)cur=L==='en'?2:1;curUI();if(dlg.open)dlg.close();if(done&&frameReady){fr.contentWindow.postMessage({Name:'Reset'},'*');done=false}chips();setStep(1);loadFrameOnce();pd.showModal();document.body.classList.add('locked')}
+pd.addEventListener('close',()=>document.body.classList.remove('locked'));
+$$('[data-pclose]').forEach(b=>b.addEventListener('click',()=>pd.close()));
+pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
+$$('.donate').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();openPay()})});
+$('#tyCopy').addEventListener('click',()=>$('#cp').click());
+if(navigator.share){$('#tyShare').hidden=false;$('#tyShare').addEventListener('click',()=>$('#ns').click())}
+render();
 }
 </script>
 </body>
