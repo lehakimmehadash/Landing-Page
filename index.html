@@ -137,7 +137,7 @@ footer{background:var(--bg);color:#7d877f;font-size:14px;line-height:1.5;text-al
  .kv-fade{height:16%}
  .intro{position:absolute;inset:0;padding:0;background:none;text-align:start;pointer-events:none}
  .intro .wrap{position:absolute;right:5.2%;top:33%;width:42%;max-width:none;padding:0;pointer-events:auto}
- html[dir=ltr] .intro .wrap{text-align:left;width:38%}
+ html[dir=ltr] .intro .wrap{text-align:left;width:42%;right:auto;left:5.3%;top:36%}
  .intro .note,.intro .lead{text-shadow:0 1px 3px rgba(0,0,0,.9)}
  .slogan span{font-size:clamp(20px,1.75vw,30px)}
  .slogan b{font-size:clamp(34px,3.6vw,64px);margin-top:6px}
@@ -167,6 +167,7 @@ header{overflow:hidden}
 .glow{position:absolute;left:6%;top:16%;width:32%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(247,206,106,.2),transparent 65%);pointer-events:none;animation:breathe 6s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.4;transform:scale(1.08)}}
 .motes{position:absolute;inset:0;pointer-events:none}
+html[dir=ltr] .motes{transform:scaleX(-1)}html[dir=ltr] .glow{left:auto;right:6%}
 .motes i{position:absolute;bottom:20%;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,rgba(253,214,110,.9),rgba(247,206,106,0) 70%);opacity:0;animation:rise 10s linear infinite}
 @keyframes rise{0%{opacity:0;transform:translate(0,0)}15%{opacity:.75}100%{opacity:0;transform:translate(var(--dx),-240px)}}
 .swoosh path{stroke-dasharray:340;stroke-dashoffset:340;animation:draw 1.6s .9s ease-out forwards}
@@ -273,7 +274,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let L='he';
 function render(){
- const t=T[L],h=document.documentElement;h.lang=L;h.dir=t.dir;document.title=t.title;$('.kv').alt=L==='en'?'Rise Again':'להקים מחדש';
+ const t=T[L],h=document.documentElement;h.lang=L;h.dir=t.dir;document.title=t.title;{const k=$('.kv'),e=L==='en',v=e?'hero-en-v1':'hero-v3';k.alt=e?'Rise Again':'להקים מחדש';if(!k.src.includes(v+'.jpg')){k.srcset='assets/'+v+'-900.jpg 900w, assets/'+v+'.jpg 1774w';k.src='assets/'+v+'.jpg'}}
  $$('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
  $('#story').innerHTML=t.story.map(p=>`<p>${esc(p)}</p>`).join('');$('#fulltext').innerHTML=t.full.map(p=>`<p>${esc(p)}</p>`).join('');$('#quote').textContent=t.k;
  $$('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
