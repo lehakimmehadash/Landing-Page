@@ -327,7 +327,7 @@ html[dir=rtl] #pay .grid input[dir=ltr]{text-align:right}
     </fieldset>
     <div class="grid">
      <label class="full"><span data-t="fn">שם מלא</span><input id="fn" autocomplete="name" enterkeyhint="next" required></label>
-     <label><span data-t="ph">טלפון נייד</span><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" enterkeyhint="next" required></label>
+     <label><span data-t="ph">טלפון נייד</span><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" enterkeyhint="next"></label>
      <label><span data-t="ml">אימייל</span><input id="ml" type="email" autocomplete="email" dir="ltr" enterkeyhint="go" required></label>
     </div>
     <p class="err" id="err1" role="alert"></p>
@@ -436,14 +436,14 @@ if(navigator.share){const n=$('#ns');n.hidden=false;n.addEventListener('click',(
 const TEST=false;
 const NEDARIM=TEST?{mosad:'0',apiValid:'j+iyEFN3bE'}:{mosad:'4002045',apiValid:'eYLyJ6MSkN'};
 const FRAME='https://www.matara.pro/nedarimplus/iframe/v3/';
-const AMTS=[100,180,360,500,1000,1800,3600];
+const AMTS=[180,500,1800];
 const PT={
- he:{payh:'תרומה',amtq:'סכום התרומה (₪)',other:'סכום אחר',otherChip:'אחר',fn:'שם מלא',ph:'טלפון נייד',ml:'אימייל',next:'המשך לתשלום',sumlbl:'סכום לתרומה',edit:'שינוי',loading:'טוען את טופס התשלום המאובטח…',secure:'התשלום מתבצע במערכת המאובטחת של נדרים פלוס: אשראי, Google Pay, ביט או העברה בנקאית. פרטי התשלום לא נשמרים אצלנו.',pay:a=>`תרומה של ${a} ₪`,paying:'מעבד את התרומה…',
-  e_amt:'נא לבחור סכום',e_fn:'נא למלא שם מלא',e_ph:'נא למלא מספר טלפון',e_ml:'נא למלא כתובת אימייל תקינה',e_tz:'מספר תעודת הזהות לא תקין',e_key:'מצב ניסיון: חסר קוד האימות של נדרים פלוס, לכן התשלום לא נשלח.',
+ he:{payh:'תרומה',amtq:'סכום התרומה (₪)',other:'סכום אחר',otherChip:'אחר',fn:'שם מלא',ph:'טלפון נייד (לא חובה)',ml:'אימייל',next:'המשך לתשלום',sumlbl:'סכום לתרומה',edit:'שינוי',loading:'טוען את טופס התשלום המאובטח…',secure:'התשלום מתבצע במערכת המאובטחת של נדרים פלוס: אשראי, Google Pay, ביט או העברה בנקאית. פרטי התשלום לא נשמרים אצלנו.',pay:a=>`תרומה של ${a} ₪`,paying:'מעבד את התרומה…',
+  e_amt:'נא לבחור סכום',e_fn:'נא למלא שם מלא',e_ph:'מספר הטלפון לא תקין',e_ml:'נא למלא כתובת אימייל תקינה',e_tz:'מספר תעודת הזהות לא תקין',e_key:'מצב ניסיון: חסר קוד האימות של נדרים פלוס, לכן התשלום לא נשלח.',
   tyh:n=>`${n}, תודה שהצטרפתם למשפחה שלנו.`,tyb:a=>`התרומה שלכם בסך ${a} ₪ התקבלה. אישור יישלח אליכם במייל.`,tys:'עכשיו עזרו לנו להגיע לעוד תורמים: שלחו את הדף לחברים, לקבוצה או למשפחה.',
   test:'עותק ניסיון, מחובר לתשלום האמיתי: כל תרומה כאן מחייבת באמת.',pend:'ממתינים לאישור התשלום…',demo:'הצגת מסך התודה',tyback:'חזרה לאתר'},
- en:{payh:'Donate',amtq:'Donation amount (₪)',other:'Other amount',otherChip:'Other',fn:'Full name',ph:'Mobile phone',ml:'Email',next:'Continue to payment',sumlbl:'Your donation',edit:'Change',loading:'Loading the secure payment form…',secure:'Payment runs in the secure Nedarim Plus system: card, Google Pay, Bit or bank transfer. We never store your payment details.',pay:a=>`Donate ₪${a}`,paying:'Processing your donation…',
-  e_amt:'Please choose an amount',e_fn:'Please enter your full name',e_ph:'Please enter a phone number',e_ml:'Please enter a valid email',e_tz:'That ID number is not valid',e_key:'Test mode: the Nedarim Plus validation code is missing, so no payment was sent.',
+ en:{payh:'Donate',amtq:'Donation amount (₪)',other:'Other amount',otherChip:'Other',fn:'Full name',ph:'Mobile (optional)',ml:'Email',next:'Continue to payment',sumlbl:'Your donation',edit:'Change',loading:'Loading the secure payment form…',secure:'Payment runs in the secure Nedarim Plus system: card, Google Pay, Bit or bank transfer. We never store your payment details.',pay:a=>`Donate ₪${a}`,paying:'Processing your donation…',
+  e_amt:'Please choose an amount',e_fn:'Please enter your full name',e_ph:'That phone number is not valid',e_ml:'Please enter a valid email',e_tz:'That ID number is not valid',e_key:'Test mode: the Nedarim Plus validation code is missing, so no payment was sent.',
   tyh:n=>`${n}, thank you for joining our family.`,tyb:a=>`Your donation of ₪${a} has been received. A confirmation is on its way to your email.`,tys:'Now help us reach more donors: send this page to friends, a group or family.',
   test:'Test copy, connected to real payments: donations here are charged.',pend:'Waiting for the payment to be confirmed…',demo:'Show the thank-you screen',tyback:'Back to the site'}
 };
@@ -464,7 +464,7 @@ function validTZ(id){id=String(id).trim();if(!/^\d{5,9}$/.test(id))return false;
 function check(){const p=P(),err=[];const f=k=>$('#'+k);['fn','ph','ml'].forEach(k=>f(k).removeAttribute('aria-invalid'));
  if(!amt)err.push(p.e_amt);
  if(!f('fn').value.trim()){err.push(p.e_fn);f('fn').setAttribute('aria-invalid','true')}
- if(f('ph').value.replace(/\D/g,'').length<9){err.push(p.e_ph);f('ph').setAttribute('aria-invalid','true')}
+ if(f('ph').value.trim()&&f('ph').value.replace(/\D/g,'').length<9){err.push(p.e_ph);f('ph').setAttribute('aria-invalid','true')}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f('ml').value.trim())){err.push(p.e_ml);f('ml').setAttribute('aria-invalid','true')}
  $('#err1').textContent=err[0]||'';if(err.length){const bad=$('#s1 [aria-invalid=true]');if(bad){bad.focus({preventScroll:true});bad.scrollIntoView({block:'center',behavior:'smooth'})}else $('#pbody').scrollTop=0}return !err.length}
 let srcSet=false,queued=null,payMethod='',frameLang='',busy=false,done=false;
