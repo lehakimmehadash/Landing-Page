@@ -456,12 +456,12 @@ const PT={
 Object.keys(PT).forEach(l=>Object.entries(PT[l]).forEach(([k,v])=>{if(typeof v==='string'&&!(k in T[l]))T[l][k]=v}));
 const pd=$('#pay'),fr=$('#nedarim');let amt=180,step=1,frameReady=false,cur=0;
 const money=n=>cur===2?'$'+fmt(n):(L==='en'?'₪'+fmt(n):fmt(n)+' ₪');
-function curUI(){$$('#curs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===cur))}
+function curUI(){$$('#curs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===cur));const c=$('#otherWrap .cur');if(c)c.textContent=cur===2?'$':'₪';chips()}
 $('#curs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.c;curUI()});
 const fmt=n=>Number(n).toLocaleString('en-US');
 const P=()=>PT[L];
 function chips(){
- $('#chips').innerHTML=AMTS.map(a=>`<button type="button" class="chip" data-a="${a}" aria-pressed="${amt===a}">${fmt(a)}</button>`).join('')+`<button type="button" class="chip" data-a="other" aria-pressed="${!$('#otherWrap').hidden}">${P().otherChip}</button>`;
+ $('#chips').innerHTML=AMTS.map(a=>`<button type="button" class="chip" data-a="${a}" aria-pressed="${amt===a}">${money(a)}</button>`).join('')+`<button type="button" class="chip" data-a="other" aria-pressed="${!$('#otherWrap').hidden}">${P().otherChip}</button>`;
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
  if(b.dataset.a==='other'){$('#otherWrap').hidden=false;amt=0;chips();$('#otherAmt').focus()}else{amt=+b.dataset.a;$('#otherWrap').hidden=true;chips()}});
