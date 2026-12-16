@@ -416,19 +416,19 @@ if(navigator.share){const n=$('#ns');n.hidden=false;n.addEventListener('click',(
 /* ---------- donation window: Nedarim Plus iframe (test copy) ---------- */
 /* Method 3 (StartPayment, direct injection). TEST uses Nedarim's public test institution (no real charge).
    To go live: TEST=false and paste the ApiValid text from "API keys" in the Nedarim Plus account. */
-const TEST=true;
-const NEDARIM=TEST?{mosad:'0',apiValid:'j+iyEFN3bE'}:{mosad:'4002045',apiValid:''};
+const TEST=false;
+const NEDARIM=TEST?{mosad:'0',apiValid:'j+iyEFN3bE'}:{mosad:'4002045',apiValid:'eYLyJ6MSkN'};
 const FRAME='https://www.matara.pro/nedarimplus/iframe/v3/';
 const AMTS=[100,180,360,500,1000,1800,3600];
 const PT={
  he:{payh:'תרומה',amtq:'סכום התרומה',other:'סכום אחר',otherChip:'אחר',fn:'שם פרטי',ln:'שם משפחה',tz:'תעודת זהות (לקבלה)',ph:'טלפון נייד',ml:'אימייל (לקבלה)',next:'המשך לתשלום',sumlbl:'סכום לתרומה',edit:'שינוי',loading:'טוען את טופס התשלום המאובטח…',secure:'התשלום מתבצע במערכת המאובטחת של נדרים פלוס: אשראי, ביט וארנקים דיגיטליים. פרטי התשלום לא נשמרים אצלנו.',pay:a=>`תרומה של ${a} ₪`,paying:'מעבד את התרומה…',
   e_amt:'נא לבחור סכום',e_fn:'נא למלא שם פרטי',e_ln:'נא למלא שם משפחה',e_ph:'נא למלא מספר טלפון',e_ml:'נא למלא כתובת אימייל תקינה',e_tz:'מספר תעודת הזהות לא תקין',e_key:'מצב ניסיון: חסר קוד האימות של נדרים פלוס, לכן התשלום לא נשלח.',
   tyh:n=>`${n}, תודה שהצטרפתם למשפחה שלנו.`,tyb:a=>`התרומה שלכם בסך ${a} ₪ התקבלה. הקבלה תישלח אליכם במייל.`,tys:'עכשיו עזרו לנו להגיע לעוד תורמים: שלחו את הדף לחברים, לקבוצה או למשפחה.',
-  test:'עותק ניסיון: מוסד הבדיקות של נדרים פלוס, ללא חיוב אמיתי (כרטיסי טסט בלבד).',pend:'ממתינים לאישור התשלום…',demo:'הצגת מסך התודה',tyback:'חזרה לאתר'},
+  test:'עותק ניסיון, מחובר לתשלום האמיתי: כל תרומה כאן מחייבת באמת.',pend:'ממתינים לאישור התשלום…',demo:'הצגת מסך התודה',tyback:'חזרה לאתר'},
  en:{payh:'Donate',amtq:'Donation amount',other:'Other amount',otherChip:'Other',fn:'First name',ln:'Last name',tz:'Israeli ID (for the receipt)',ph:'Mobile phone',ml:'Email (for the receipt)',next:'Continue to payment',sumlbl:'Your donation',edit:'Change',loading:'Loading the secure payment form…',secure:'Payment runs in the secure Nedarim Plus system: card, Bit, Google Pay and Apple Pay. We never store your payment details.',pay:a=>`Donate ₪${a}`,paying:'Processing your donation…',
   e_amt:'Please choose an amount',e_fn:'Please enter your first name',e_ln:'Please enter your last name',e_ph:'Please enter a phone number',e_ml:'Please enter a valid email',e_tz:'That ID number is not valid',e_key:'Test mode: the Nedarim Plus validation code is missing, so no payment was sent.',
   tyh:n=>`${n}, thank you for joining our family.`,tyb:a=>`Your donation of ₪${a} has been received. A receipt is on its way to your email.`,tys:'Now help us reach more donors: send this page to friends, a group or family.',
-  test:'Test copy: Nedarim Plus test institution, no real charge (test cards only).',pend:'Waiting for the payment to be confirmed…',demo:'Show the thank-you screen',tyback:'Back to the site'}
+  test:'Test copy, connected to real payments: donations here are charged.',pend:'Waiting for the payment to be confirmed…',demo:'Show the thank-you screen',tyback:'Back to the site'}
 };
 Object.keys(PT).forEach(l=>Object.entries(PT[l]).forEach(([k,v])=>{if(typeof v==='string'&&!(k in T[l]))T[l][k]=v}));
 const pd=$('#pay'),fr=$('#nedarim');let amt=0,step=1,frameReady=false;
