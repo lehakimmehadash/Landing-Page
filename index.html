@@ -39,7 +39,7 @@ html{scrollbar-color:#2a3242 var(--bg);accent-color:var(--gold)}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 
 .nav{position:absolute;inset:0 0 auto 0;z-index:2}
-.nav .wrap{display:flex;justify-content:space-between;max-width:none;align-items:center;padding-top:14px;gap:12px;font-size:15px;color:var(--cream)}
+.nav .wrap{display:flex;justify-content:flex-end;max-width:none;align-items:center;padding-top:14px;gap:12px;font-size:15px;color:var(--cream)}
 .nav .kick{opacity:.7;font-size:13px}
 .langs{display:flex;gap:2px;padding:2px;border-radius:20px;background:rgba(12,16,24,.4);border:1px solid rgba(246,241,231,.18);backdrop-filter:blur(4px)}
 .langs button{font:500 12px/1 Rubik,sans-serif;background:none;color:var(--cream);opacity:.7;border:0;border-radius:20px;padding:6px 10px;cursor:pointer}
@@ -47,6 +47,7 @@ html{scrollbar-color:#2a3242 var(--bg);accent-color:var(--gold)}
 .langs button[aria-pressed=true]{background:rgba(242,193,78,.9);color:var(--bg);opacity:1}
 
 header{position:relative;background:var(--bg)}
+.stage{position:relative}
 /* key visual already carries the logo; keep it whole */
 .kv{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:88vh;object-fit:cover;object-position:50% 50%}
 .kv-fade{position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
@@ -67,9 +68,12 @@ header{position:relative;background:var(--bg)}
 
 .story{background:var(--forest);padding:64px 0;border-top:1px solid rgba(246,241,231,.08)}
 .story .wrap{max-width:740px}
+.story .k{margin:0 0 28px}
 .story h2{font-size:clamp(32px,4vw,44px);margin-bottom:22px;color:var(--cream)}
 .story p{margin:0 0 16px}
-.story .k{font-size:clamp(24px,3vw,32px);line-height:1.35;color:var(--gold2);margin:40px 0 0;text-wrap:balance}
+.story .k{font-size:clamp(24px,3vw,32px);line-height:1.35;color:var(--gold2);text-wrap:balance}
+.story h2+.k{margin-top:18px}
+@media(max-width:999px){.story .wrap{display:flex;flex-direction:column}.aside{display:contents}.story .k{order:2;margin:24px 0 0}}
 .sign{margin:22px 0 0;color:var(--mute);font-size:17px;display:flex;align-items:center;gap:12px}
 .sign::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--gold);flex:none}
 .note{margin:0;font-size:14px;color:var(--mute);max-width:34ch;line-height:1.5;text-wrap:balance}
@@ -101,6 +105,37 @@ footer{background:var(--bg);color:#7d877f;font-size:14px;line-height:1.5;text-al
  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
  .cta .btn{width:100%}
 }
+
+/* ---------- desktop: text sits on the key visual's empty right side, editorial story ---------- */
+@media(min-width:1000px){
+ header{min-height:auto}
+ .kv{max-height:none}
+ .kv-fade{height:16%}
+ .intro{position:absolute;inset:0;padding:0;background:none;text-align:start;pointer-events:none}
+ .intro .wrap{position:absolute;right:5.2%;top:33%;width:42%;max-width:none;padding:0;pointer-events:auto}
+ html[dir=ltr] .intro .wrap{text-align:left;width:38%}
+ .intro .note,.intro .lead{text-shadow:0 1px 3px rgba(0,0,0,.9)}
+ .slogan span{font-size:clamp(20px,1.75vw,30px)}
+ .slogan b{font-size:clamp(34px,3.6vw,64px);margin-top:6px}
+ .lead{margin:clamp(12px,1.4vw,22px) 0 0;font-size:clamp(16px,1.2vw,20px);max-width:40ch;color:#b9bfca}
+ .cta{flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:clamp(16px,2vw,30px)}
+ .cta .btn{min-height:clamp(52px,4.2vw,64px);font-size:clamp(19px,1.6vw,24px);padding:0 clamp(26px,2.6vw,44px)}
+ .goal{text-align:start;line-height:1.3}
+ .goal b{font-size:clamp(22px,1.9vw,30px)}
+ .note{flex-basis:100%;max-width:none;font-size:13px;text-wrap:pretty}
+ .story{padding:96px 0}
+ .story .wrap{max-width:1120px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start}
+ .aside{position:sticky;top:48px}
+ .story h2{font-size:52px}
+ .story .k{font-size:clamp(28px,2.4vw,36px)}
+ #story{font-size:19px;padding-top:12px}
+ .close{padding:110px 0 70px}
+ .share{padding:64px 0}
+ .share .wrap{max-width:1120px;display:flex;align-items:center;justify-content:space-between;gap:40px;text-align:start}
+ .share p{margin-inline:0}
+ .acts{margin:0;flex:none;justify-content:flex-end}
+}
+@media(min-width:1000px) and (max-width:1180px){.intro .lead{display:none}}
 /* motion: gentle entrance + quiet ambient */
 header{overflow:hidden}
 .kv{animation:kv 2.4s cubic-bezier(.2,.7,.2,1) both}
@@ -128,20 +163,19 @@ header{overflow:hidden}
 
 <header>
  <div class="nav"><div class="wrap">
-  <span class="kick" data-t="kick">קמפיין חירום</span>
   <div class="langs" role="group" aria-label="Language">
    <button data-l="he" aria-pressed="true" lang="he">עברית</button>
    <button data-l="en" aria-pressed="false" lang="en">English</button>
   </div>
  </div></div>
  <!-- key visual: replace assets/hero-v3.jpg (2:1) to change it -->
+ <div class="stage">
  <h1 style="margin:0"><img class="kv" src="assets/hero-v3.jpg" srcset="assets/hero-v3-900.jpg 900w, assets/hero-v3.jpg 1774w" sizes="100vw" alt="להקים מחדש" width="1774" height="887" fetchpriority="high"></h1>
  <div class="glow" aria-hidden="true"></div>
  <div class="motes" aria-hidden="true"></div>
  <div class="kv-fade"></div>
-</header>
-
-<section class="intro">
+ </div>
+ <div class="intro">
  <div class="wrap">
   <p class="rv slogan"><span data-t="s1">הם תמיד היו בשביל כולם.</span><b data-t="s2">עכשיו אנחנו כאן בשבילם.</b></p>
   <p class="rv lead" data-t="lead">משפחה שבמשך שנים ניהלה עסק מצליח, פרנסה אנשים ונתנה בנדיבות מכספה ומזמנה, זקוקה היום לעזרתנו.</p>
@@ -151,11 +185,12 @@ header{overflow:hidden}
    <p class="note" data-t="note">התשלום מתבצע באתר המאובטח של נדרים פלוס, וקבלה נשלחת אליכם במייל.</p>
   </div>
  </div>
-</section>
+ </div>
+</header>
 
 <section class="story" aria-labelledby="sh">
  <div class="wrap">
-  <h2 class="rv" id="sh" data-t="storyh">הסיפור</h2>
+  <div class="aside"><h2 class="rv" id="sh" data-t="storyh">הסיפור</h2><p class="k" id="quote"></p></div>
   <div id="story"></div>
  </div>
 </section>
@@ -169,10 +204,9 @@ header{overflow:hidden}
 </section>
 <section class="share" aria-labelledby="shh">
  <div class="wrap">
-  <h2 id="shh" data-t="shareh">עזרו לנו להגיע לעוד תורמים</h2>
-  <p data-t="sharep">כל שיתוף מגיע למישהו שעוד לא שמע. שלחו את הדף לקבוצה אחת בוואטסאפ, וזה כבר עוזר.</p>
+  <div class="st"><h2 id="shh" data-t="shareh">עזרו לנו להגיע לעוד תורמים</h2>
+  <p data-t="sharep">כל שיתוף מגיע למישהו שעוד לא שמע. שלחו את הדף לקבוצה אחת בוואטסאפ, וזה כבר עוזר.</p></div>
   <div class="acts">
-   <a class="sb" id="wa" href="#" target="_blank" rel="noopener"><img src="assets/whatsapp.svg" alt="" width="22" height="22"><span data-t="wa">שיתוף בוואטסאפ</span></a>
    <button class="sb" id="cp" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span data-t="cp">העתקת קישור</span></button>
    <button class="sb" id="ns" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-t="ns">שיתוף</span></button>
   </div>
@@ -208,7 +242,7 @@ let L='he';
 function render(){
  const t=T[L],h=document.documentElement;h.lang=L;h.dir=t.dir;document.title=t.title;
  $$('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
- $('#story').innerHTML=t.story.map(p=>`<p>${esc(p)}</p>`).join('')+`<p class="k">${esc(t.k)}</p>`;
+ $('#story').innerHTML=t.story.map(p=>`<p>${esc(p)}</p>`).join('');$('#quote').textContent=t.k;
  $$('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
 }
 $$('.donate').forEach(a=>{a.href=DONATE_URL;a.target='_blank';a.rel='noopener'});
@@ -224,9 +258,8 @@ rvo.observe($('.close'));
 new IntersectionObserver(([e])=>$('header').classList.toggle('paused',!e.isIntersecting)).observe($('header'));
 const URL0='https://lehakimmehadash.github.io/Landing-Page/';
 const pageUrl=()=>URL0+(L==='en'?'#en':'');
-$('#wa').addEventListener('click',()=>{$('#wa').href='https://wa.me/?text='+encodeURIComponent(T[L].msg+'\n'+pageUrl())});
 $('#cp').addEventListener('click',async()=>{const b=$('#cp'),sp=b.querySelector('span');try{await navigator.clipboard.writeText(pageUrl());b.classList.add('ok');sp.textContent=T[L].cpok;setTimeout(()=>{b.classList.remove('ok');sp.textContent=T[L].cp},2200)}catch(e){prompt('',pageUrl())}});
-if(navigator.share&&matchMedia('(pointer:coarse)').matches){const n=$('#ns');n.hidden=false;n.addEventListener('click',()=>navigator.share({title:T[L].title,text:T[L].msg,url:pageUrl()}).catch(()=>{}))}
+if(navigator.share){const n=$('#ns');n.hidden=false;n.addEventListener('click',()=>navigator.share({title:T[L].title,text:T[L].msg,url:pageUrl()}).catch(()=>{}))}
 }
 </script>
 </body>
