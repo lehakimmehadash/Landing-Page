@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>להקים מחדש · קמפיין חירום</title>
+<meta name="claude:search" content="Short one-page donation landing page in Hebrew, right to left, for a community emergency campaign. A near-black navy hero with a glowing green sprout in soil, a warm white and gold wordmark and the slogan, a slogan, a large gold donate button that opens the payment page, a short story and a closing call. Switches to English.">
+<meta name="description" content="הם תמיד היו בשביל כולם. עכשיו אנחנו כאן בשבילם.">
+<meta property="og:title" content="להקים מחדש · קמפיין חירום">
+<meta property="og:description" content="הם תמיד היו בשביל כולם. עכשיו אנחנו כאן בשבילם.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lehakimmehadash.github.io/Landing-Page/">
+<meta property="og:locale" content="he_IL">
+<meta property="og:image" content="https://lehakimmehadash.github.io/Landing-Page/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lehakimmehadash.github.io/Landing-Page/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Crect width=%2248%22 height=%2248%22 rx=%2212%22 fill=%22%230C1018%22/%3E%3Cg fill=%22none%22 stroke=%22%23F2C14E%22 stroke-width=%223%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M24 40V22M24 26c0-7-5-11-12-11 0 7 5 11 12 11zM24 22c0-8 5-12 13-12 0 8-5 12-13 12z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/FbGipsy-Black.ttf" as="font" type="font/ttf" crossorigin>
+<meta name="theme-color" content="#0C1018">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:Gipsy;src:url(assets/fonts/FbGipsy-Black.ttf) format("truetype");font-weight:900;font-display:swap}
+@font-face{font-family:Gipsy;src:url(assets/fonts/FbGipsy-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+/* brand colours (sampled from the sprout key visual) */
+:root{color-scheme:dark;--bg:#0C1018;--forest:#121826;--forest2:#1A2233;--gold:#F2C14E;--gold2:#F7CE6A;--sprout:#A8D14A;--cream:#F6F1E7;--ink:#E9E4D8;--mute:#9DA89F}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Gipsy,Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.k{font-weight:900;line-height:1.1;margin:0}
+html[lang=en] body,html[lang=en] .btn{font-family:Rubik,system-ui,sans-serif}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] .k,html[lang=en] .slogan b{font-weight:800;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+::selection{background:var(--gold);color:var(--bg)}
+html{scrollbar-color:#2a3242 var(--bg);accent-color:var(--gold)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+.nav{position:absolute;inset:0 0 auto 0;z-index:2}
+.nav .wrap{display:flex;justify-content:space-between;max-width:none;align-items:center;padding-top:14px;gap:12px;font-size:15px;color:var(--cream)}
+.nav .kick{opacity:.7;font-size:13px}
+.langs{display:flex;gap:2px;padding:2px;border-radius:20px;background:rgba(12,16,24,.4);border:1px solid rgba(246,241,231,.18);backdrop-filter:blur(4px)}
+.langs button{font:500 12px/1 Rubik,sans-serif;background:none;color:var(--cream);opacity:.7;border:0;border-radius:20px;padding:6px 10px;cursor:pointer}
+.langs button:hover{opacity:1}
+.langs button[aria-pressed=true]{background:rgba(242,193,78,.9);color:var(--bg);opacity:1}
+
+header{position:relative;background:var(--bg)}
+/* key visual already carries the logo; keep it whole */
+.kv{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:88vh;object-fit:cover;object-position:50% 50%}
+.kv-fade{position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+
+.intro{text-align:center;padding:8px 0 64px;background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(242,193,78,.10),transparent 70%)}
+@media(min-width:821px){html[lang=he] .slogan{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html[lang=he] .lead{margin-top:0}}
+.slogan{font-size:clamp(24px,3.4vw,38px);line-height:1.3;margin:0;color:var(--cream)}
+.slogan b{display:block;color:var(--gold);font-weight:900}
+.swoosh{display:block;width:min(340px,70%);height:18px;margin:14px auto 0;color:var(--gold)}
+.lead{margin:18px auto 0;max-width:46ch;color:var(--mute);font-size:19px}
+.cta{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:0 44px;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1A1405;font-weight:900;font-size:24px;font-family:inherit;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -6px rgba(0,0,0,.7);transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(1px) scale(.985);transition-duration:.06s}
+.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 26px -6px rgba(0,0,0,.8)}
+.btn svg{width:22px;height:22px;flex:none}
+.goal{font-size:16px;color:var(--mute)}
+.goal b{display:block;font-size:30px;font-weight:900;color:var(--cream);font-family:Gipsy,Rubik,sans-serif;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+
+.story{background:var(--forest);padding:64px 0;border-top:1px solid rgba(246,241,231,.08)}
+.story .wrap{max-width:740px}
+.story h2{font-size:clamp(32px,4vw,44px);margin-bottom:22px;color:var(--cream)}
+.story p{margin:0 0 16px}
+.story .k{font-size:clamp(24px,3vw,32px);line-height:1.35;color:var(--gold2);margin:40px 0 0;text-wrap:balance}
+.sign{margin:22px 0 0;color:var(--mute);font-size:17px;display:flex;align-items:center;gap:12px}
+.sign::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--gold);flex:none}
+.note{margin:0;font-size:14px;color:var(--mute);max-width:34ch;line-height:1.5;text-wrap:balance}
+
+.close{text-align:center;padding:72px 0 44px;background:radial-gradient(ellipse 55% 90% at 50% 100%,rgba(242,193,78,.16),transparent 70%),var(--bg)}
+.close .sprout{width:54px;height:54px;color:var(--sprout);margin:0 auto 10px;display:block}
+.close h2{font-size:clamp(34px,5vw,52px);color:var(--cream)}
+.close .btn{margin-top:28px}
+.share{background:var(--forest);border-top:1px solid rgba(246,241,231,.08);padding:56px 0;text-align:center}
+.share h2{font-size:clamp(26px,3.4vw,36px);color:var(--cream)}
+.share p{margin:10px auto 0;max-width:44ch;color:var(--mute);text-wrap:balance}
+.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.sb{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid rgba(246,241,231,.28);background:rgba(246,241,231,.04);color:var(--cream);font:inherit;font-size:18px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
+.sb:hover{background:rgba(246,241,231,.09);border-color:rgba(246,241,231,.5)}
+.sb:active{transform:scale(.97)}
+.sb img,.sb svg{width:22px;height:22px;flex:none}
+.sb.ok{border-color:var(--sprout);color:var(--sprout)}
+footer{background:var(--bg);color:#7d877f;font-size:14px;line-height:1.5;text-align:center;padding:8px 20px 28px;text-wrap:balance}
+
+.sticky{position:fixed;inset:auto 0 0 0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,16,24,.94);border-top:1px solid rgba(242,193,78,.25);display:none;z-index:5}
+.sticky .btn{width:100%;min-height:54px;font-size:21px}
+@media(max-width:820px){
+ .nav .kick{display:none}
+ .nav{position:static}
+ .nav .wrap{padding:8px 16px 6px;justify-content:flex-end}
+ .intro{padding-top:20px}
+ .kv{aspect-ratio:2/1}
+ .sticky.show{display:block}
+ body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+ .cta .btn{width:100%}
+}
+/* motion: gentle entrance + quiet ambient */
+header{overflow:hidden}
+.kv{animation:kv 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes kv{from{opacity:0;transform:scale(1.05)}to{opacity:1;transform:none}}
+.glow{position:absolute;left:6%;top:16%;width:32%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(247,206,106,.2),transparent 65%);pointer-events:none;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.4;transform:scale(1.08)}}
+.motes{position:absolute;inset:0;pointer-events:none}
+.motes i{position:absolute;bottom:20%;width:4px;height:4px;border-radius:50%;background:radial-gradient(circle,rgba(253,214,110,.9),rgba(247,206,106,0) 70%);opacity:0;animation:rise 10s linear infinite}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}15%{opacity:.75}100%{opacity:0;transform:translate(var(--dx),-240px)}}
+.swoosh path{stroke-dasharray:340;stroke-dashoffset:340;animation:draw 1.6s .9s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.close .sprout{transform-origin:50% 100%;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.js .intro .rv{opacity:0;transform:translateY(14px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.js .intro .rv.in{opacity:1;transform:none}
+.js .close .sprout path{stroke-dasharray:60;stroke-dashoffset:60;transition:stroke-dashoffset 1.4s cubic-bezier(.16,1,.3,1)}
+.js .close .sprout path:nth-child(2){transition-delay:.35s}.js .close .sprout path:nth-child(3){transition-delay:.55s}
+.js .close.in .sprout path{stroke-dashoffset:0}
+.paused .glow,.paused .motes i{animation-play-state:paused}
+@supports (animation-timeline:scroll()){.kv{animation:kv 2.4s cubic-bezier(.2,.7,.2,1) both,drift linear both;animation-timeline:auto,scroll();animation-range:normal,0 100vh}@keyframes drift{to{translate:0 14%}}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.js .intro .rv{transform:none}.swoosh path{stroke-dashoffset:0}.motes,.glow{display:none}.js .close .sprout path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="nav"><div class="wrap">
+  <span class="kick" data-t="kick">קמפיין חירום</span>
+  <div class="langs" role="group" aria-label="Language">
+   <button data-l="he" aria-pressed="true" lang="he">עברית</button>
+   <button data-l="en" aria-pressed="false" lang="en">English</button>
+  </div>
+ </div></div>
+ <!-- key visual: replace assets/hero.jpg (2:1) to change it -->
+ <h1 style="margin:0"><img class="kv" src="assets/hero.jpg" srcset="assets/hero-900.jpg 900w, assets/hero.jpg 1774w" sizes="100vw" alt="להקים מחדש" width="1774" height="887" fetchpriority="high"></h1>
+ <div class="glow" aria-hidden="true"></div>
+ <div class="motes" aria-hidden="true"></div>
+ <div class="kv-fade"></div>
+</header>
+
+<section class="intro">
+ <div class="wrap">
+  <p class="rv slogan"><span data-t="s1">הם תמיד היו בשביל כולם.</span><b data-t="s2">עכשיו אנחנו כאן בשבילם.</b></p>
+  <p class="rv lead" data-t="lead">משפחה שבמשך שנים ניהלה עסק מצליח, פרנסה אנשים ונתנה בנדיבות מכספה ומזמנה, זקוקה היום לעזרתנו.</p>
+  <div class="rv cta" id="give">
+   <a class="btn donate" href="#"><span data-t="btn">לתרומה מאובטחת</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></a>
+   <div class="goal"><b>2,000,000 ₪</b><span data-t="goal">יעד הקמפיין</span></div>
+   <p class="note" data-t="note">התשלום מתבצע באתר המאובטח של נדרים פלוס, וקבלה נשלחת אליכם במייל.</p>
+  </div>
+ </div>
+</section>
+
+<section class="story" aria-labelledby="sh">
+ <div class="wrap">
+  <h2 class="rv" id="sh" data-t="storyh">הסיפור</h2>
+  <div id="story"></div>
+ </div>
+</section>
+
+<section class="close">
+ <div class="wrap">
+  <svg class="sprout" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 44V22"/><path d="M24 26c0-8-6-12-14-12 0 8 6 12 14 12z"/><path d="M24 22c0-9 6-14 15-14 0 9-6 14-15 14z"/><path d="M12 44h24"/></svg>
+  <h2 class="rv" data-t="closeh">יד ביד, נקים מחדש.</h2>
+  <a class="btn donate" id="give2" href="#"><span data-t="btn">לתרומה מאובטחת</span></a>
+ </div>
+</section>
+<section class="share" aria-labelledby="shh">
+ <div class="wrap">
+  <h2 id="shh" data-t="shareh">עזרו לנו להגיע לעוד תורמים</h2>
+  <p data-t="sharep">כל שיתוף מגיע למישהו שעוד לא שמע. שלחו את הדף לקבוצה אחת בוואטסאפ, וזה כבר עוזר.</p>
+  <div class="acts">
+   <a class="sb" id="wa" href="#" target="_blank" rel="noopener"><img src="assets/whatsapp.svg" alt="" width="22" height="22"><span data-t="wa">שיתוף בוואטסאפ</span></a>
+   <button class="sb" id="cp" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span data-t="cp">העתקת קישור</span></button>
+   <button class="sb" id="ns" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg><span data-t="ns">שיתוף</span></button>
+  </div>
+ </div>
+</section>
+<footer data-t="foot">להקים מחדש • קמפיין חירום</footer>
+
+<div class="sticky" id="sticky"><a class="btn donate" href="#"><span data-t="btn">לתרומה מאובטחת</span></a></div>
+
+<script>
+{
+const DONATE_URL='https://www.matara.pro/nedarimplus/online/?mosad=4002045';
+const T={
+he:{dir:'rtl',kick:'קמפיין חירום',s1:'הם תמיד היו בשביל כולם.',s2:'עכשיו אנחנו כאן בשבילם.',
+lead:'משפחה שבמשך שנים ניהלה עסק מצליח, פרנסה אנשים ונתנה בנדיבות מכספה ומזמנה, זקוקה היום לעזרתנו.',btn:'לתרומה מאובטחת',goal:'יעד הקמפיין',storyh:'הסיפור',
+story:['לפני כשלוש שנים, אחרי שתשלומים גדולים שהגיעו לעסק בפרויקטים משמעותיים לא שולמו, נקלע העסק למשבר תזרימי. הניסיון להתמודד איתו הוביל להצטברות חובות ולהידרדרות כלכלית קשה.',
+'שלוש שנים נלחמה המשפחה לצאת מהמשבר בכוחות עצמה, בלי לערב את הציבור ובלי לבקש עזרה. היום המצב הגיע לנקודה קריטית: הבית מעוקל ונמצא בתהליך מכירה, העסק עומד בפני פשיטת רגל, וגם אחרי מימוש כל הנכסים יישארו חובות כבדים שאין באפשרותם לכסות.',
+'הצורך המיידי עומד על שני מיליון שקלים, לכיסוי החובות שלא יכוסו ממימוש הנכסים. מתוך כבוד למשפחה ושמירה על פרטיותה, הקמפיין מתקיים בעילום שם.'],
+k:'במשך שנים הם פתחו את הלב ואת היד למען אחרים. עכשיו תורנו. יחד נעניק להם הזדמנות אמיתית להתחיל מחדש.',
+note:'התשלום מתבצע באתר המאובטח של נדרים פלוס, וקבלה נשלחת אליכם במייל.',closeh:'יד ביד, נקים מחדש.',shareh:'עזרו לנו להגיע לעוד תורמים',sharep:'כל שיתוף מגיע למישהו שעוד לא שמע. שלחו את הדף לקבוצה אחת בוואטסאפ, וזה כבר עוזר.',wa:'שיתוף בוואטסאפ',cp:'העתקת קישור',cpok:'הקישור הועתק',ns:'שיתוף',msg:'להקים מחדש. הם תמיד היו בשביל כולם, עכשיו אנחנו כאן בשבילם. אפשר לתרום ולשתף כאן:',foot:'להקים מחדש • קמפיין חירום',title:'להקים מחדש · קמפיין חירום'},
+en:{dir:'ltr',kick:'Emergency campaign',s1:'They were always there for everyone.',s2:'Now we are here for them.',
+lead:'For years this family ran a successful business, provided a livelihood for others and gave generously of their money and time. Today they need our help.',btn:'Donate securely',goal:'campaign goal',storyh:'Their story',
+story:['About three years ago, after large payments owed to the business on major projects were never paid, the business fell into a cash-flow crisis. The struggle to cope led to mounting debt and a severe financial decline.',
+'For three years the family fought to recover on their own, without involving the public or asking for help. Now the situation is critical: the home has been seized and is being sold, the business faces bankruptcy, and even after every asset is sold, heavy debts will remain that they cannot cover.',
+'The immediate need is two million shekels, to cover the debts the sale of the assets will not. Out of respect for the family and their privacy, this campaign is anonymous.'],
+k:'For years they opened their hearts and hands to others. Now it is our turn. Together we can give them a real chance to start again.',
+note:'Payment is made on the secure Nedarim Plus site, and a receipt is emailed to you.',closeh:'Hand in hand, we will rebuild.',shareh:'Help us reach more donors',sharep:'Every share reaches someone who has not heard yet. Send this page to one WhatsApp group, and that already helps.',wa:'Share on WhatsApp',cp:'Copy link',cpok:'Link copied',ns:'Share',msg:'Lehakim Mechadash. They were always there for everyone, now we are here for them. Donate and share here:',foot:'Lehakim Mechadash • Emergency campaign',title:'Lehakim Mechadash · Emergency campaign'}
+};
+document.documentElement.classList.add('js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let L='he';
+function render(){
+ const t=T[L],h=document.documentElement;h.lang=L;h.dir=t.dir;document.title=t.title;
+ $$('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
+ $('#story').innerHTML=t.story.map(p=>`<p>${esc(p)}</p>`).join('')+`<p class="k">${esc(t.k)}</p>`;
+ $$('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+}
+$$('.donate').forEach(a=>{a.href=DONATE_URL;a.target='_blank';a.rel='noopener'});
+$$('.langs button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;history.replaceState(null,'',L==='en'?'#en':location.pathname);render()}));
+if(location.hash==='#en')L='en';
+const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));$('#sticky').classList.toggle('show',!seen.size)});io.observe($('#give'));io.observe($('#give2'));
+render();
+const mo=$('.motes');
+mo.innerHTML=Array.from({length:14},(_,i)=>'<i style="left:'+(6+Math.random()*34).toFixed(1)+'%;--dx:'+(Math.random()*60-30).toFixed(0)+'px;animation-delay:'+(i*.7).toFixed(2)+'s;animation-duration:'+(8+Math.random()*5).toFixed(1)+'s;width:'+(4+Math.random()*5).toFixed(1)+'px;height:auto;aspect-ratio:1"></i>').join('');
+const rvo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvo.unobserve(e.target)}}),{threshold:.12});
+$$('.intro .rv').forEach((el,i)=>{el.style.transitionDelay=(.5+i*.12)+'s';rvo.observe(el)});
+rvo.observe($('.close'));
+new IntersectionObserver(([e])=>$('header').classList.toggle('paused',!e.isIntersecting)).observe($('header'));
+const URL0='https://lehakimmehadash.github.io/Landing-Page/';
+const pageUrl=()=>URL0+(L==='en'?'#en':'');
+$('#wa').addEventListener('click',()=>{$('#wa').href='https://wa.me/?text='+encodeURIComponent(T[L].msg+'\n'+pageUrl())});
+$('#cp').addEventListener('click',async()=>{const b=$('#cp'),sp=b.querySelector('span');try{await navigator.clipboard.writeText(pageUrl());b.classList.add('ok');sp.textContent=T[L].cpok;setTimeout(()=>{b.classList.remove('ok');sp.textContent=T[L].cp},2200)}catch(e){prompt('',pageUrl())}});
+if(navigator.share&&matchMedia('(pointer:coarse)').matches){const n=$('#ns');n.hidden=false;n.addEventListener('click',()=>navigator.share({title:T[L].title,text:T[L].msg,url:pageUrl()}).catch(()=>{}))}
+}
+</script>
+</body>
+</html>
