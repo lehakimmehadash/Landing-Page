@@ -30,7 +30,8 @@
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 Gipsy,Rubik,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.k{font-weight:900;line-height:1.1;margin:0}
+h1,h2,.k{font-weight:900;line-height:1.1;margin:0;text-wrap:balance}
+.slogan span,.lead,.note{text-wrap:balance}
 html[lang=en] body,html[lang=en] .btn{font-family:Rubik,system-ui,sans-serif}
 html[lang=en] h1,html[lang=en] h2,html[lang=en] .k,html[lang=en] .slogan b{font-weight:800;letter-spacing:-.01em}
 :focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
@@ -42,7 +43,8 @@ html{scrollbar-color:#2a3242 var(--bg);accent-color:var(--gold)}
 .nav .wrap{display:flex;justify-content:flex-end;max-width:none;align-items:center;padding-top:14px;gap:12px;font-size:15px;color:var(--cream)}
 .nav .kick{opacity:.7;font-size:13px}
 .langs{display:flex;gap:2px;padding:2px;border-radius:20px;background:rgba(12,16,24,.4);border:1px solid rgba(246,241,231,.18);backdrop-filter:blur(4px)}
-.langs button{font:500 12px/1 Rubik,sans-serif;background:none;color:var(--cream);opacity:.7;border:0;border-radius:20px;padding:6px 10px;cursor:pointer}
+.langs button{font:500 12px/1 Rubik,sans-serif;background:none;color:var(--cream);opacity:.75;border:0;border-radius:20px;padding:8px 12px;min-height:30px;cursor:pointer;position:relative}
+.langs button::after{content:"";position:absolute;inset:-7px -2px}
 .langs button:hover{opacity:1}
 .langs button[aria-pressed=true]{background:rgba(242,193,78,.9);color:var(--bg);opacity:1}
 
@@ -52,14 +54,14 @@ header{position:relative;background:var(--bg)}
 .kv{display:block;width:100%;height:auto;aspect-ratio:2/1;max-height:88vh;object-fit:cover;object-position:50% 50%}
 .kv-fade{position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 
-.intro{text-align:center;padding:8px 0 64px;background:radial-gradient(ellipse 60% 80% at 50% 0%,rgba(242,193,78,.10),transparent 70%)}
+.intro{text-align:center;padding:8px 0 64px}
 .slogan{margin:0;color:var(--cream);line-height:1.15}
 .slogan span{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:400;opacity:.92}
 .slogan b{display:block;margin-top:8px;color:var(--gold);font-weight:900;font-size:clamp(34px,5.4vw,60px);line-height:1.05;text-wrap:balance}
 .swoosh{display:block;width:min(340px,70%);height:18px;margin:14px auto 0;color:var(--gold)}
 .lead{margin:18px auto 0;max-width:46ch;color:var(--mute);font-size:19px}
 .cta{margin-top:30px;display:flex;flex-direction:column;align-items:center;gap:16px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:0 44px;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1A1405;font-weight:900;font-size:24px;font-family:inherit;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -6px rgba(0,0,0,.7);transition:transform .12s,box-shadow .12s}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:62px;padding:0 44px;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1A1405;font-weight:900;font-size:24px;font-family:inherit;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px -6px rgba(0,0,0,.7);transition:transform .12s,box-shadow .12s}
 .btn:active{transform:translateY(1px) scale(.985);transition-duration:.06s}
 .btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 26px -6px rgba(0,0,0,.8)}
 .btn svg{width:22px;height:22px;flex:none}
@@ -84,7 +86,7 @@ html[dir=rtl] .more svg{transform:scaleX(-1)}
 .sign::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--gold);flex:none}
 .note{margin:0;font-size:14px;color:var(--mute);max-width:34ch;line-height:1.5;text-wrap:balance}
 
-.close{text-align:center;padding:72px 0 44px;background:radial-gradient(ellipse 55% 90% at 50% 100%,rgba(242,193,78,.16),transparent 70%),var(--bg)}
+.close{text-align:center;padding:72px 0 44px;background:var(--bg)}
 .close .sprout{width:54px;height:54px;color:var(--sprout);margin:0 auto 10px;display:block}
 .close h2{font-size:clamp(34px,5vw,52px);color:var(--cream)}
 .close .btn{margin-top:28px}
@@ -92,7 +94,7 @@ html[dir=rtl] .more svg{transform:scaleX(-1)}
 .share h2{font-size:clamp(26px,3.4vw,36px);color:var(--cream)}
 .share p{margin:10px auto 0;max-width:44ch;color:var(--mute);text-wrap:balance}
 .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
-.sb{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid rgba(246,241,231,.28);background:rgba(246,241,231,.04);color:var(--cream);font:inherit;font-size:18px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
+.sb{white-space:nowrap;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid rgba(246,241,231,.28);background:rgba(246,241,231,.04);color:var(--cream);font:inherit;font-size:18px;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
 .sb:hover{background:rgba(246,241,231,.09);border-color:rgba(246,241,231,.5)}
 .sb:active{transform:scale(.97)}
 .sb img,.sb svg{width:22px;height:22px;flex:none}
@@ -127,7 +129,7 @@ footer{background:var(--bg);color:#7d877f;font-size:14px;line-height:1.5;text-al
  .kv{aspect-ratio:2/1}
  .sticky.show{display:block}
  body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
- .cta .btn{width:100%}
+ .cta .btn{width:100%;max-width:440px}
 }
 
 /* ---------- desktop: text sits on the key visual's empty right side, editorial story ---------- */
@@ -227,7 +229,7 @@ html[dir=ltr] .motes{transform:scaleX(-1)}html[dir=ltr] .glow{left:auto;right:6%
   <h2 id="fullh" data-t="fullh">הסיפור המלא</h2>
   </div>
   <div id="fulltext" tabindex="-1" autofocus></div>
-  <div class="dlg-acts"><a class="btn donate" href="#"><span data-t="btn">לתרומה מאובטחת</span></a><button class="sb" type="button" data-close data-t="back">חזרה לדף</button></div>
+  <div class="dlg-acts"><a class="btn donate" href="#"><span data-t="btn">לתרומה מאובטחת</span></a><button class="sb" type="button" data-close data-t="back">חזרה</button></div>
  </div>
 </dialog>
 
@@ -256,14 +258,14 @@ html[dir=ltr] .motes{transform:scaleX(-1)}html[dir=ltr] .glow{left:auto;right:6%
 {
 const DONATE_URL='https://www.matara.pro/nedarimplus/online/?mosad=4002045';
 const T={
-he:{dir:'rtl',more:'לסיפור המלא',fullh:'הסיפור המלא',closebtn:'סגירה',back:'חזרה לדף',full:["משפחה שבמשך שנים ניהלה עסק מצליח, פרנסה אנשים, נתנה בנדיבות מכספה ומזמנה ותמיד הייתה בצד הנותן, זקוקה היום לעזרתנו.", "לפני כשלוש שנים, בעקבות תשלומים משמעותיים שלא שולמו לעסק במסגרת פרויקטים גדולים, נקלע העסק למשבר תזרימי.", "התחייבויות כספיות והחלטות עסקיות שהתקבלו בניסיון להתמודד עם המשבר הובילו להצטברות חובות ולהידרדרות כלכלית קשה.", "במשך שלוש שנים המשפחה נלחמה כדי לצאת מהמשבר בכוחות עצמה, בלי לערב את הציבור ובלי לבקש עזרה.", "אלא שכעת, למרות כל המאמצים, הגיע המצב לנקודה קריטית.", "בית המשפחה מעוקל ונמצא בתהליך מכירה, העסק עומד בפני פשיטת רגל, גם לאחר מכירת הבית ומימוש הנכסים צפויה המשפחה להישאר עם חובות כבדים שאין באפשרותה לכסות.", "הצורך המיידי עומד על שני מיליון שקלים שנועדו לתת מענה לחובות שלא יכוסו ממימוש הנכסים.", "מתוך כבוד למשפחה ושמירה על פרטיותה, הקמפיין מתקיים בעילום שם.", "כעת אנו מתגייסים יחד כדי לעזור למשפחה לסגור פרק כואב בחייה, לחזור לעמוד על הרגליים ולבנות לעצמה עתיד יציב יותר.", "במשך שנים הם פתחו את הלב ואת היד למען אחרים.", "עכשיו תורנו לפתוח את הלב למענם.", "יחד נעניק להם הזדמנות אמיתית להתחיל מחדש."],kick:'קמפיין חירום',s1:'הם תמיד היו בשביל כולם.',s2:'עכשיו אנחנו כאן בשבילם.',
+he:{dir:'rtl',more:'לסיפור המלא',fullh:'הסיפור המלא',closebtn:'סגירה',back:'חזרה',full:["משפחה שבמשך שנים ניהלה עסק מצליח, פרנסה אנשים, נתנה בנדיבות מכספה ומזמנה ותמיד הייתה בצד הנותן, זקוקה היום לעזרתנו.", "לפני כשלוש שנים, בעקבות תשלומים משמעותיים שלא שולמו לעסק במסגרת פרויקטים גדולים, נקלע העסק למשבר תזרימי.", "התחייבויות כספיות והחלטות עסקיות שהתקבלו בניסיון להתמודד עם המשבר הובילו להצטברות חובות ולהידרדרות כלכלית קשה.", "במשך שלוש שנים המשפחה נלחמה כדי לצאת מהמשבר בכוחות עצמה, בלי לערב את הציבור ובלי לבקש עזרה.", "אלא שכעת, למרות כל המאמצים, הגיע המצב לנקודה קריטית.", "בית המשפחה מעוקל ונמצא בתהליך מכירה, העסק עומד בפני פשיטת רגל, גם לאחר מכירת הבית ומימוש הנכסים צפויה המשפחה להישאר עם חובות כבדים שאין באפשרותה לכסות.", "הצורך המיידי עומד על שני מיליון שקלים שנועדו לתת מענה לחובות שלא יכוסו ממימוש הנכסים.", "מתוך כבוד למשפחה ושמירה על פרטיותה, הקמפיין מתקיים בעילום שם.", "כעת אנו מתגייסים יחד כדי לעזור למשפחה לסגור פרק כואב בחייה, לחזור לעמוד על הרגליים ולבנות לעצמה עתיד יציב יותר.", "במשך שנים הם פתחו את הלב ואת היד למען אחרים.", "עכשיו תורנו לפתוח את הלב למענם.", "יחד נעניק להם הזדמנות אמיתית להתחיל מחדש."],kick:'קמפיין חירום',s1:'הם תמיד היו בשביל כולם.',s2:'עכשיו אנחנו כאן בשבילם.',
 lead:'משפחה שבמשך שנים ניהלה עסק מצליח, פרנסה אנשים ונתנה בנדיבות מכספה ומזמנה, זקוקה היום לעזרתנו.',btn:'לתרומה מאובטחת',goal:'יעד הקמפיין',storyh:'הסיפור',
 story:['לפני כשלוש שנים, אחרי שתשלומים גדולים שהגיעו לעסק בפרויקטים משמעותיים לא שולמו, נקלע העסק למשבר תזרימי. הניסיון להתמודד איתו הוביל להצטברות חובות ולהידרדרות כלכלית קשה.',
 'שלוש שנים נלחמה המשפחה לצאת מהמשבר בכוחות עצמה, בלי לערב את הציבור ובלי לבקש עזרה. היום המצב הגיע לנקודה קריטית: הבית מעוקל ונמצא בתהליך מכירה, העסק עומד בפני פשיטת רגל, וגם אחרי מימוש כל הנכסים יישארו חובות כבדים שאין באפשרותם לכסות.',
 'הצורך המיידי עומד על שני מיליון שקלים, לכיסוי החובות שלא יכוסו ממימוש הנכסים. מתוך כבוד למשפחה ושמירה על פרטיותה, הקמפיין מתקיים בעילום שם.'],
 k:'במשך שנים הם פתחו את הלב ואת היד למען אחרים. עכשיו תורנו. יחד נעניק להם הזדמנות אמיתית להתחיל מחדש.',
 note:'התשלום מתבצע באתר המאובטח של נדרים פלוס, וקבלה נשלחת אליכם במייל.',closeh:'יד ביד, נקים מחדש.',shareh:'עזרו לנו להגיע לעוד תורמים',sharep:'כל שיתוף מגיע למישהו שעוד לא שמע. שלחו את הדף לקבוצה אחת בוואטסאפ, וזה כבר עוזר.',wa:'שיתוף בוואטסאפ',cp:'העתקת קישור',cpok:'הקישור הועתק',ns:'שיתוף',msg:'להקים מחדש. הם תמיד היו בשביל כולם, עכשיו אנחנו כאן בשבילם. אפשר לתרום ולשתף כאן:',foot:'להקים מחדש • קמפיין חירום',title:'להקים מחדש · קמפיין חירום'},
-en:{dir:'ltr',more:'Read the full story',fullh:'The full story',closebtn:'Close',back:'Back to the page',full:["For years this family ran a successful business, provided a livelihood for others, gave generously of their money and their time, and was always on the giving side. Today they need our help.", "About three years ago, after significant payments owed to the business on large projects were never paid, the business fell into a cash-flow crisis.", "Financial commitments and business decisions made while trying to cope with the crisis led to mounting debt and a severe financial decline.", "For three years the family fought to get out of the crisis on their own, without involving the public and without asking for help.", "But now, despite every effort, the situation has reached a critical point.", "The family home has been seized and is being sold, and the business is facing bankruptcy. Even after the house is sold and the assets are liquidated, the family is expected to be left with heavy debts they have no way to cover.", "The immediate need is two million shekels, to cover the debts that the sale of the assets will not.", "Out of respect for the family and to protect their privacy, this campaign is anonymous.", "Now we are coming together to help the family close a painful chapter in their lives, get back on their feet and build a more stable future.", "For years they opened their hearts and their hands to others.", "Now it is our turn to open our hearts for them.", "Together we will give them a real chance to start again."],kick:'Emergency campaign',s1:'They were always there for everyone.',s2:'Now we are here for them.',
+en:{dir:'ltr',more:'Read the full story',fullh:'The full story',closebtn:'Close',back:'Back',full:["For years this family ran a successful business, provided a livelihood for others, gave generously of their money and their time, and was always on the giving side. Today they need our help.", "About three years ago, after significant payments owed to the business on large projects were never paid, the business fell into a cash-flow crisis.", "Financial commitments and business decisions made while trying to cope with the crisis led to mounting debt and a severe financial decline.", "For three years the family fought to get out of the crisis on their own, without involving the public and without asking for help.", "But now, despite every effort, the situation has reached a critical point.", "The family home has been seized and is being sold, and the business is facing bankruptcy. Even after the house is sold and the assets are liquidated, the family is expected to be left with heavy debts they have no way to cover.", "The immediate need is two million shekels, to cover the debts that the sale of the assets will not.", "Out of respect for the family and to protect their privacy, this campaign is anonymous.", "Now we are coming together to help the family close a painful chapter in their lives, get back on their feet and build a more stable future.", "For years they opened their hearts and their hands to others.", "Now it is our turn to open our hearts for them.", "Together we will give them a real chance to start again."],kick:'Emergency campaign',s1:'They were always there for everyone.',s2:'Now we are here for them.',
 lead:'For years this family ran a successful business, provided a livelihood for others and gave generously of their money and time. Today they need our help.',btn:'Donate securely',goal:'campaign goal',storyh:'Their story',
 story:['About three years ago, after large payments owed to the business on major projects were never paid, the business fell into a cash-flow crisis. The struggle to cope led to mounting debt and a severe financial decline.',
 'For three years the family fought to recover on their own, without involving the public or asking for help. Now the situation is critical: the home has been seized and is being sold, the business faces bankruptcy, and even after every asset is sold, heavy debts will remain that they cannot cover.',
