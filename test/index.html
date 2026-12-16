@@ -269,6 +269,16 @@ html[dir=rtl] #pay .grid input[dir=ltr]{text-align:right}
 .curs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .chip{white-space:nowrap;padding:0 4px}
 @media(max-width:380px){#pay .chip{font-size:15px}#pay .chips{gap:5px}}
+.pmrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pm{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;border-radius:12px;border:1px solid rgba(246,241,231,.2);background:rgba(246,241,231,.04);color:var(--cream);font:500 13px Rubik,system-ui,sans-serif;cursor:pointer;padding:6px 4px;transition:background .15s,border-color .15s,transform .1s}
+.pm svg{width:22px;height:22px}
+.pm:hover{border-color:rgba(246,241,231,.45)}
+.pm:active{transform:scale(.97)}
+.pm[aria-pressed=true]{border-color:var(--gold);background:rgba(242,193,78,.12);color:var(--gold2)}
+.pm[disabled]{opacity:.35;cursor:not-allowed}
+.bitmark{font:800 15px/22px Rubik,sans-serif;letter-spacing:-.02em;height:22px}
+.gmark{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#4285F4;font:800 14px Rubik,sans-serif}
+@media(max-width:600px){#pay .pm{min-height:52px;font-size:12px}#pay .pmrow{gap:6px}}
 </style>
 </head>
 <body>
@@ -333,6 +343,7 @@ html[dir=rtl] #pay .grid input[dir=ltr]{text-align:right}
      <div class="chips" id="chips"></div>
      <label class="other" id="otherWrap" hidden><span data-t="other">סכום אחר</span><span class="cur">₪</span><input id="otherAmt" inputmode="numeric" enterkeyhint="done" pattern="[0-9]*" autocomplete="off"></label>
     </fieldset>
+    <fieldset class="amts pmset"><legend data-t="pmq">איך תרצו לשלם?</legend><div class="pmrow" id="pms"></div></fieldset>
     <div class="grid">
      <label class="full"><span data-t="fn">שם מלא</span><input id="fn" autocomplete="name" enterkeyhint="next" required></label>
      <label><span data-t="ph">טלפון נייד</span><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" enterkeyhint="next"></label>
@@ -446,11 +457,11 @@ const NEDARIM=TEST?{mosad:'0',apiValid:'j+iyEFN3bE'}:{mosad:'4002045',apiValid:'
 const FRAME='https://www.matara.pro/nedarimplus/iframe/v3/';
 const AMTS=[180,500,1800];
 const PT={
- he:{payh:'תרומה',amtq:'סכום התרומה',other:'סכום אחר',otherChip:'אחר',fn:'שם מלא',ph:'טלפון נייד (לא חובה)',ml:'אימייל',next:'המשך לתשלום',sumlbl:'סכום לתרומה',edit:'שינוי',loading:'טוען את טופס התשלום המאובטח…',secure:'התשלום מתבצע במערכת המאובטחת של נדרים פלוס: אשראי, Google Pay, ביט או העברה בנקאית. פרטי התשלום לא נשמרים אצלנו.',pay:a=>`תרומה של ${a} ₪`,paying:'מעבד את התרומה…',
+ he:{payh:'תרומה',amtq:'סכום התרומה',pmq:'איך תרצו לשלם?',other:'סכום אחר',otherChip:'אחר',fn:'שם מלא',ph:'טלפון נייד (לא חובה)',ml:'אימייל',next:'המשך לתשלום',sumlbl:'סכום לתרומה',edit:'שינוי',loading:'טוען את טופס התשלום המאובטח…',secure:'התשלום מתבצע במערכת המאובטחת של נדרים פלוס: אשראי, Google Pay, ביט או העברה בנקאית. פרטי התשלום לא נשמרים אצלנו.',pay:a=>`תרומה של ${a} ₪`,paying:'מעבד את התרומה…',
   e_amt:'נא לבחור סכום',e_fn:'נא למלא שם מלא',e_ph:'מספר הטלפון לא תקין',e_ml:'נא למלא כתובת אימייל תקינה',e_tz:'מספר תעודת הזהות לא תקין',e_key:'מצב ניסיון: חסר קוד האימות של נדרים פלוס, לכן התשלום לא נשלח.',
   tyh:n=>`${n}, תודה שהצטרפתם למשפחה שלנו.`,tyb:a=>`התרומה שלכם בסך ${a} התקבלה. אישור יישלח אליכם במייל.`,secure2:'התשלום מתבצע במערכת המאובטחת של נדרים פלוס: אשראי או Google Pay. פרטי התשלום לא נשמרים אצלנו.',tys:'עכשיו עזרו לנו להגיע לעוד תורמים: שלחו את הדף לחברים, לקבוצה או למשפחה.',
   test:'עותק ניסיון, מחובר לתשלום האמיתי: כל תרומה כאן מחייבת באמת.',pend:'ממתינים לאישור התשלום…',demo:'הצגת מסך התודה',tyback:'חזרה לאתר'},
- en:{payh:'Donate',amtq:'Donation amount',other:'Other amount',otherChip:'Other',fn:'Full name',ph:'Mobile (optional)',ml:'Email',next:'Continue to payment',sumlbl:'Your donation',edit:'Change',loading:'Loading the secure payment form…',secure:'Payment runs in the secure Nedarim Plus system: card, Google Pay, Bit or bank transfer. We never store your payment details.',pay:a=>`Donate ₪${a}`,paying:'Processing your donation…',
+ en:{payh:'Donate',amtq:'Donation amount',pmq:'How would you like to pay?',other:'Other amount',otherChip:'Other',fn:'Full name',ph:'Mobile (optional)',ml:'Email',next:'Continue to payment',sumlbl:'Your donation',edit:'Change',loading:'Loading the secure payment form…',secure:'Payment runs in the secure Nedarim Plus system: card, Google Pay, Bit or bank transfer. We never store your payment details.',pay:a=>`Donate ₪${a}`,paying:'Processing your donation…',
   e_amt:'Please choose an amount',e_fn:'Please enter your full name',e_ph:'That phone number is not valid',e_ml:'Please enter a valid email',e_tz:'That ID number is not valid',e_key:'Test mode: the Nedarim Plus validation code is missing, so no payment was sent.',
   tyh:n=>`${n}, thank you for joining our family.`,tyb:a=>`Your donation of ${a} has been received. A confirmation is on its way to your email.`,secure2:'Payment runs in the secure Nedarim Plus system: card or Google Pay. We never store your payment details.',tys:'Now help us reach more donors: send this page to friends, a group or family.',
   test:'Test copy, connected to real payments: donations here are charged.',pend:'Waiting for the payment to be confirmed…',demo:'Show the thank-you screen',tyback:'Back to the site'}
@@ -458,16 +469,23 @@ const PT={
 Object.keys(PT).forEach(l=>Object.entries(PT[l]).forEach(([k,v])=>{if(typeof v==='string'&&!(k in T[l]))T[l][k]=v}));
 const pd=$('#pay'),fr=$('#nedarim');let amt=180,step=1,frameReady=false,cur=0,curPicked=false;
 const money=n=>cur===2?'$'+fmt(n):(L==='en'?'₪'+fmt(n):fmt(n)+' ₪');
-function curUI(){$$('#curs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===cur));const c=$('#otherWrap .cur');if(c)c.textContent=cur===2?'$':'₪';chips()}
+function curUI(){setTimeout(pms);$$('#curs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.c===cur));const c=$('#otherWrap .cur');if(c)c.textContent=cur===2?'$':'₪';chips()}
 $('#curs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.c;curPicked=true;curUI()});
 const fmt=n=>Number(n).toLocaleString('en-US');
 const P=()=>PT[L];
+const IC={card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/></svg>',
+ bank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>'};
+const PMS=[{k:'Card',he:'אשראי',en:'Card',i:IC.card},{k:'Bit',he:'ביט',en:'Bit',i:'<b class="bitmark">bit</b>'},{k:'GooglePay',he:'Google Pay',en:'Google Pay',i:'<b class="gmark">G</b>'},{k:'DigitalTransfer',he:'העברה',en:'Transfer',i:IC.bank}];
+let pm='Card';
+const pmOK=k=>!((k==='Bit'||k==='DigitalTransfer')&&(cur===2||amt>3600));
+function pms(){if(!pmOK(pm))pm='Card';$('#pms').innerHTML=PMS.filter(m=>!(cur===2&&(m.k==='Bit'||m.k==='DigitalTransfer'))).map(m=>`<button type="button" class="pm" data-k="${m.k}" aria-pressed="${pm===m.k}" ${pmOK(m.k)?'':'disabled'}>${m.i}<span>${L==='en'?m.en:m.he}</span></button>`).join('')}
+$('#pms').addEventListener('click',e=>{const b=e.target.closest('.pm');if(!b||b.disabled)return;pm=b.dataset.k;pms()});
 function chips(){
  $('#chips').innerHTML=AMTS.map(a=>`<button type="button" class="chip" data-a="${a}" aria-pressed="${amt===a}">${money(a)}</button>`).join('')+`<button type="button" class="chip" data-a="other" aria-pressed="${!$('#otherWrap').hidden}">${P().otherChip}</button>`;
 }
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
- if(b.dataset.a==='other'){$('#otherWrap').hidden=false;amt=0;chips();$('#otherAmt').focus()}else{amt=+b.dataset.a;$('#otherWrap').hidden=true;chips()}});
-$('#otherAmt').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');amt=+e.target.value||0});
+ if(b.dataset.a==='other'){$('#otherWrap').hidden=false;amt=0;chips();$('#otherAmt').focus()}else{amt=+b.dataset.a;$('#otherWrap').hidden=true;chips()};pms()});
+$('#otherAmt').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'');amt=+e.target.value||0;pms()});
 function setStep(n){step=n;['s1','s2','s3'].forEach((id,i)=>$('#'+id).hidden=i!==n-1);
  $$('.steps li').forEach((li,i)=>li.classList.toggle('on',i<n));
  $('#next').hidden=n!==1;$('#paybtn').hidden=true;$('#pfoot').hidden=n!==1;$('#pbody').scrollTop=0}
@@ -483,7 +501,7 @@ let srcSet=false,queued=null,payMethod='',frameLang='',busy=false,done=false;
 function loadFrameOnce(){if(srcSet&&(frameLang===L||busy))return;srcSet=true;frameLang=L;frameReady=false;$('#waitFrame').hidden=false;fr.style.height='0px';fr.src=FRAME+'?language='+(L==='en'?'en':'he')}
 function nm(){const w=$('#fn').value.trim().split(/\s+/);return[w[0]||'',w.slice(1).join(' ')]}
 function normPhone(v){v=v.replace(/\D/g,'');if(v.startsWith('972'))v='0'+v.slice(3);return v}
-function payload(){const v={Mosad:NEDARIM.mosad,ApiValid:NEDARIM.apiValid,PaymentType:'Ragil',Currency:String(cur),Amount:String(amt),Tashlumim:'1',
+function payload(){const v={Mosad:NEDARIM.mosad,ApiValid:NEDARIM.apiValid,PaymentType:'Ragil',Currency:String(cur),Amount:String(amt),Tashlumim:'1',Methods:pm,
  FirstName:nm()[0],LastName:nm()[1],Phone:normPhone($('#ph').value),Zeout:'',Street:'',City:'',Mail:$('#ml').value.trim(),
  Groupe:'',Comment:'להקים מחדש - אתר',Param1:'',Param2:'RA-'+L+'-'+Date.now(),ForceUpdateMatching:'1',ThirdPartyReceipt:'',CallBack:'',CallBackMailError:'',Day:'',StartFrom:'',Tokef:''};if(L==='en')v.ButtonText='Donate';return v}
 function send(){const v=payload();if(frameReady){fr.contentWindow.postMessage({Name:'StartPayment',Value:v},'*');queued=null}else queued=v}
