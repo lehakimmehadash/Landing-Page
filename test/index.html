@@ -453,15 +453,15 @@ function check(){const p=P(),err=[];const f=k=>$('#'+k);['fn','ln','ph','ml','tz
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f('ml').value.trim())){err.push(p.e_ml);f('ml').setAttribute('aria-invalid','true')}
  $('#err1').textContent=err[0]||'';if(err.length){const bad=$('#s1 [aria-invalid=true]');if(bad){bad.focus({preventScroll:true});bad.scrollIntoView({block:'center',behavior:'smooth'})}else $('#pbody').scrollTop=0}return !err.length}
 let srcSet=false,queued=null,payMethod='';
-function loadFrameOnce(){if(srcSet)return;srcSet=true;fr.src=FRAME+(L==='en'?'?language=en':'')}
-function payload(){return{Mosad:NEDARIM.mosad,ApiValid:NEDARIM.apiValid,PaymentType:'Ragil',Currency:'1',Amount:String(amt),Tashlumim:'1',MaxPayments:'',Methods:'',ButtonText:L==='en'?'Donate':'',
+function loadFrameOnce(){if(srcSet)return;srcSet=true;fr.src=FRAME+'?language='+(L==='en'?'en':'he')}
+function payload(){const v={Mosad:NEDARIM.mosad,ApiValid:NEDARIM.apiValid,PaymentType:'Ragil',Currency:'1',Amount:String(amt),Tashlumim:'1',
  FirstName:$('#fn').value.trim(),LastName:$('#ln').value.trim(),Phone:$('#ph').value.replace(/[^\d]/g,''),Zeout:$('#tz').value.trim(),Street:'',City:'',Mail:$('#ml').value.trim(),
- Groupe:'',Comment:'להקים מחדש - אתר',Param1:L,Param2:'RA-'+Date.now(),ForceUpdateMatching:'1',ThirdPartyReceipt:'',CallBack:'',CallBackMailError:''}}
+ Groupe:'',Comment:'להקים מחדש - אתר',Param1:L,Param2:'RA-'+Date.now(),ForceUpdateMatching:'1',ThirdPartyReceipt:'',CallBack:'',CallBackMailError:'',Day:'',StartFrom:'',Tokef:''};if(L==='en')v.ButtonText='Donate';return v}
 function send(){const v=payload();if(frameReady){fr.contentWindow.postMessage({Name:'StartPayment',Value:v},'*');queued=null}else queued=v}
 /* one listener for the page's whole life (Nedarim: never register twice) */
 window.addEventListener('message',e=>{let h='';try{h=new URL(e.origin).hostname}catch(_){}if(!/(^|\.)matara\.pro$/.test(h))return;const d=e.data||{};
  if(d.Name==='Ready'){frameReady=true;if(queued)send()}
- else if(d.Name==='Height'){fr.style.height=parseInt(d.Value)+'px';$('#waitFrame').hidden=true}
+ else if(d.Name==='Height'){fr.style.height=(parseInt(d.Value)+15)+'px';$('#waitFrame').hidden=true}
  else if(d.Name==='Back'){setStep(1)}
  else if(d.Name==='PendingTransaction'){$('#err2').textContent='';$('#pend').hidden=false}
  else if(d.Name==='TransactionResponse'){const v=d.Value||{};$('#pend').hidden=true;
