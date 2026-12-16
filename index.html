@@ -71,6 +71,11 @@ header{position:relative;background:var(--bg)}
 .story .k{margin:0 0 28px}
 .story h2{font-size:clamp(32px,4vw,44px);margin-bottom:22px;color:var(--cream)}
 .story p{margin:0 0 16px}
+.more{display:inline-flex;align-items:center;gap:8px;margin-top:8px;padding:10px 0;min-height:44px;background:none;border:0;border-bottom:1px solid rgba(242,193,78,.5);color:var(--gold2);font:inherit;font-size:18px;cursor:pointer}
+.more:hover{border-color:var(--gold2)}
+.more svg{width:18px;height:18px;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.more[aria-expanded=true] svg{transform:rotate(180deg)}
+#story p{animation:none}
 .story .k{font-size:clamp(24px,3vw,32px);line-height:1.35;color:var(--gold2);text-wrap:balance}
 .story h2+.k{margin-top:18px}
 @media(max-width:999px){.story .wrap{display:flex;flex-direction:column}.aside{display:contents}.story .k{order:2;margin:24px 0 0}}
@@ -128,7 +133,7 @@ footer{background:var(--bg);color:#7d877f;font-size:14px;line-height:1.5;text-al
  .aside{position:sticky;top:48px}
  .story h2{font-size:52px}
  .story .k{font-size:clamp(28px,2.4vw,36px)}
- #story{font-size:19px;padding-top:12px}
+ .body{font-size:19px;padding-top:12px}
  .close{padding:110px 0 70px}
  .share{padding:64px 0}
  .share .wrap{max-width:1120px;display:flex;align-items:center;justify-content:space-between;gap:40px;text-align:start}
@@ -191,7 +196,7 @@ header{overflow:hidden}
 <section class="story" aria-labelledby="sh">
  <div class="wrap">
   <div class="aside"><h2 class="rv" id="sh" data-t="storyh">הסיפור</h2><p class="k" id="quote"></p></div>
-  <div id="story"></div>
+  <div class="body"><div id="story"></div><button class="more" id="more" type="button" aria-expanded="false" aria-controls="story"><span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
  </div>
 </section>
 
@@ -220,14 +225,14 @@ header{overflow:hidden}
 {
 const DONATE_URL='https://www.matara.pro/nedarimplus/online/?mosad=4002045';
 const T={
-he:{dir:'rtl',kick:'קמפיין חירום',s1:'הם תמיד היו בשביל כולם.',s2:'עכשיו אנחנו כאן בשבילם.',
+he:{dir:'rtl',more:'לסיפור המלא',less:'לסיפור המקוצר',full:["משפחה שבמשך שנים ניהלה עסק מצליח, פרנסה אנשים, נתנה בנדיבות מכספה ומזמנה ותמיד הייתה בצד הנותן, זקוקה היום לעזרתנו.", "לפני כשלוש שנים, בעקבות תשלומים משמעותיים שלא שולמו לעסק במסגרת פרויקטים גדולים, נקלע העסק למשבר תזרימי.", "התחייבויות כספיות והחלטות עסקיות שהתקבלו בניסיון להתמודד עם המשבר הובילו להצטברות חובות ולהידרדרות כלכלית קשה.", "במשך שלוש שנים המשפחה נלחמה כדי לצאת מהמשבר בכוחות עצמה, בלי לערב את הציבור ובלי לבקש עזרה.", "אלא שכעת, למרות כל המאמצים, הגיע המצב לנקודה קריטית.", "בית המשפחה מעוקל ונמצא בתהליך מכירה, העסק עומד בפני פשיטת רגל, גם לאחר מכירת הבית ומימוש הנכסים צפויה המשפחה להישאר עם חובות כבדים שאין באפשרותה לכסות.", "הצורך המיידי עומד על שני מיליון שקלים שנועדו לתת מענה לחובות שלא יכוסו ממימוש הנכסים.", "מתוך כבוד למשפחה ושמירה על פרטיותה, הקמפיין מתקיים בעילום שם.", "כעת אנו מתגייסים יחד כדי לעזור למשפחה לסגור פרק כואב בחייה, לחזור לעמוד על הרגליים ולבנות לעצמה עתיד יציב יותר.", "במשך שנים הם פתחו את הלב ואת היד למען אחרים.", "עכשיו תורנו לפתוח את הלב למענם.", "יחד נעניק להם הזדמנות אמיתית להתחיל מחדש."],kick:'קמפיין חירום',s1:'הם תמיד היו בשביל כולם.',s2:'עכשיו אנחנו כאן בשבילם.',
 lead:'משפחה שבמשך שנים ניהלה עסק מצליח, פרנסה אנשים ונתנה בנדיבות מכספה ומזמנה, זקוקה היום לעזרתנו.',btn:'לתרומה מאובטחת',goal:'יעד הקמפיין',storyh:'הסיפור',
 story:['לפני כשלוש שנים, אחרי שתשלומים גדולים שהגיעו לעסק בפרויקטים משמעותיים לא שולמו, נקלע העסק למשבר תזרימי. הניסיון להתמודד איתו הוביל להצטברות חובות ולהידרדרות כלכלית קשה.',
 'שלוש שנים נלחמה המשפחה לצאת מהמשבר בכוחות עצמה, בלי לערב את הציבור ובלי לבקש עזרה. היום המצב הגיע לנקודה קריטית: הבית מעוקל ונמצא בתהליך מכירה, העסק עומד בפני פשיטת רגל, וגם אחרי מימוש כל הנכסים יישארו חובות כבדים שאין באפשרותם לכסות.',
 'הצורך המיידי עומד על שני מיליון שקלים, לכיסוי החובות שלא יכוסו ממימוש הנכסים. מתוך כבוד למשפחה ושמירה על פרטיותה, הקמפיין מתקיים בעילום שם.'],
 k:'במשך שנים הם פתחו את הלב ואת היד למען אחרים. עכשיו תורנו. יחד נעניק להם הזדמנות אמיתית להתחיל מחדש.',
 note:'התשלום מתבצע באתר המאובטח של נדרים פלוס, וקבלה נשלחת אליכם במייל.',closeh:'יד ביד, נקים מחדש.',shareh:'עזרו לנו להגיע לעוד תורמים',sharep:'כל שיתוף מגיע למישהו שעוד לא שמע. שלחו את הדף לקבוצה אחת בוואטסאפ, וזה כבר עוזר.',wa:'שיתוף בוואטסאפ',cp:'העתקת קישור',cpok:'הקישור הועתק',ns:'שיתוף',msg:'להקים מחדש. הם תמיד היו בשביל כולם, עכשיו אנחנו כאן בשבילם. אפשר לתרום ולשתף כאן:',foot:'להקים מחדש • קמפיין חירום',title:'להקים מחדש · קמפיין חירום'},
-en:{dir:'ltr',kick:'Emergency campaign',s1:'They were always there for everyone.',s2:'Now we are here for them.',
+en:{dir:'ltr',more:'Read the full story',less:'Show the short version',full:["For years this family ran a successful business, provided a livelihood for others, gave generously of their money and their time, and was always on the giving side. Today they need our help.", "About three years ago, after significant payments owed to the business on large projects were never paid, the business fell into a cash-flow crisis.", "Financial commitments and business decisions made while trying to cope with the crisis led to mounting debt and a severe financial decline.", "For three years the family fought to get out of the crisis on their own, without involving the public and without asking for help.", "But now, despite every effort, the situation has reached a critical point.", "The family home has been seized and is being sold, and the business is facing bankruptcy. Even after the house is sold and the assets are liquidated, the family is expected to be left with heavy debts they have no way to cover.", "The immediate need is two million shekels, to cover the debts that the sale of the assets will not.", "Out of respect for the family and to protect their privacy, this campaign is anonymous.", "Now we are coming together to help the family close a painful chapter in their lives, get back on their feet and build a more stable future.", "For years they opened their hearts and their hands to others.", "Now it is our turn to open our hearts for them.", "Together we will give them a real chance to start again."],kick:'Emergency campaign',s1:'They were always there for everyone.',s2:'Now we are here for them.',
 lead:'For years this family ran a successful business, provided a livelihood for others and gave generously of their money and time. Today they need our help.',btn:'Donate securely',goal:'campaign goal',storyh:'Their story',
 story:['About three years ago, after large payments owed to the business on major projects were never paid, the business fell into a cash-flow crisis. The struggle to cope led to mounting debt and a severe financial decline.',
 'For three years the family fought to recover on their own, without involving the public or asking for help. Now the situation is critical: the home has been seized and is being sold, the business faces bankruptcy, and even after every asset is sold, heavy debts will remain that they cannot cover.',
@@ -238,14 +243,15 @@ note:'Payment is made on the secure Nedarim Plus site, and a receipt is emailed 
 document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let L='he';
+let L='he',FULL=false;
 function render(){
  const t=T[L],h=document.documentElement;h.lang=L;h.dir=t.dir;document.title=t.title;$('.kv').alt=L==='en'?'Rise Again':'להקים מחדש';
  $$('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
- $('#story').innerHTML=t.story.map(p=>`<p>${esc(p)}</p>`).join('');$('#quote').textContent=t.k;
+ $('#story').innerHTML=(FULL?t.full:t.story).map(p=>`<p>${esc(p)}</p>`).join('');$('#more span').textContent=FULL?t.less:t.more;$('#more').setAttribute('aria-expanded',FULL);$('#quote').textContent=t.k;
  $$('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
 }
 $$('.donate').forEach(a=>{a.href=DONATE_URL;a.target='_blank';a.rel='noopener'});
+$('#more').addEventListener('click',()=>{FULL=!FULL;render();if(!FULL)$('#sh').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
 $$('.langs button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;history.replaceState(null,'',L==='en'?'#en':location.pathname);render()}));
 if(location.hash==='#en')L='en';
 const seen=new Set();const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));$('#sticky').classList.toggle('show',!seen.size)});io.observe($('#give'));io.observe($('#give2'));
