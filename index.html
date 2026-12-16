@@ -233,14 +233,14 @@ story:['About three years ago, after large payments owed to the business on majo
 'For three years the family fought to recover on their own, without involving the public or asking for help. Now the situation is critical: the home has been seized and is being sold, the business faces bankruptcy, and even after every asset is sold, heavy debts will remain that they cannot cover.',
 'The immediate need is two million shekels, to cover the debts the sale of the assets will not. Out of respect for the family and their privacy, this campaign is anonymous.'],
 k:'For years they opened their hearts and hands to others. Now it is our turn. Together we can give them a real chance to start again.',
-note:'Payment is made on the secure Nedarim Plus site, and a receipt is emailed to you.',closeh:'Hand in hand, we will rebuild.',shareh:'Help us reach more donors',sharep:'Every share reaches someone who has not heard yet. Send this page to one WhatsApp group, and that already helps.',wa:'Share on WhatsApp',cp:'Copy link',cpok:'Link copied',ns:'Share',msg:'Lehakim Mechadash. They were always there for everyone, now we are here for them. Donate and share here:',foot:'Lehakim Mechadash • Emergency campaign',title:'Lehakim Mechadash · Emergency campaign'}
+note:'Payment is made on the secure Nedarim Plus site, and a receipt is emailed to you.',closeh:'Hand in hand, we will rebuild.',shareh:'Help us reach more donors',sharep:'Every share reaches someone who has not heard yet. Send this page to one WhatsApp group, and that already helps.',wa:'Share on WhatsApp',cp:'Copy link',cpok:'Link copied',ns:'Share',msg:'Rise Again. They were always there for everyone, now we are here for them. Donate and share here:',foot:'Rise Again • Emergency campaign',title:'Rise Again · Emergency campaign'}
 };
 document.documentElement.classList.add('js');
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let L='he';
 function render(){
- const t=T[L],h=document.documentElement;h.lang=L;h.dir=t.dir;document.title=t.title;
+ const t=T[L],h=document.documentElement;h.lang=L;h.dir=t.dir;document.title=t.title;$('.kv').alt=L==='en'?'Rise Again':'להקים מחדש';
  $$('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
  $('#story').innerHTML=t.story.map(p=>`<p>${esc(p)}</p>`).join('');$('#quote').textContent=t.k;
  $$('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
