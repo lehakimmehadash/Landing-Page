@@ -258,6 +258,9 @@ html[lang=en] .chip{font-family:Rubik,sans-serif;font-weight:800}
 }
 #pay .grid input[dir=ltr]{text-align:start}
 html[dir=rtl] #pay .grid input[dir=ltr]{text-align:right}
+.framewrap{padding:10px 8px 4px}
+.testbar{font-size:11px;padding:5px 9px;opacity:.92}
+#pay .secure{font-family:Rubik,system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -320,12 +323,12 @@ html[dir=rtl] #pay .grid input[dir=ltr]{text-align:right}
     <fieldset class="amts">
      <legend data-t="amtq">סכום התרומה</legend>
      <div class="chips" id="chips"></div>
-     <label class="other" id="otherWrap" hidden><span data-t="other">סכום אחר</span><span class="cur">₪</span><input id="otherAmt" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>
+     <label class="other" id="otherWrap" hidden><span data-t="other">סכום אחר</span><span class="cur">₪</span><input id="otherAmt" inputmode="numeric" enterkeyhint="done" pattern="[0-9]*" autocomplete="off"></label>
     </fieldset>
     <div class="grid">
-     <label class="full"><span data-t="fn">שם מלא</span><input id="fn" autocomplete="name" required></label>
-     <label><span data-t="ph">טלפון נייד</span><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required></label>
-     <label><span data-t="ml">אימייל</span><input id="ml" type="email" autocomplete="email" dir="ltr" required></label>
+     <label class="full"><span data-t="fn">שם מלא</span><input id="fn" autocomplete="name" enterkeyhint="next" required></label>
+     <label><span data-t="ph">טלפון נייד</span><input id="ph" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" enterkeyhint="next" required></label>
+     <label><span data-t="ml">אימייל</span><input id="ml" type="email" autocomplete="email" dir="ltr" enterkeyhint="go" required></label>
     </div>
     <p class="err" id="err1" role="alert"></p>
    </form>
@@ -435,17 +438,17 @@ const NEDARIM=TEST?{mosad:'0',apiValid:'j+iyEFN3bE'}:{mosad:'4002045',apiValid:'
 const FRAME='https://www.matara.pro/nedarimplus/iframe/v3/';
 const AMTS=[100,180,360,500,1000,1800,3600];
 const PT={
- he:{payh:'תרומה',amtq:'סכום התרומה',other:'סכום אחר',otherChip:'אחר',fn:'שם מלא',ph:'טלפון נייד',ml:'אימייל',next:'המשך לתשלום',sumlbl:'סכום לתרומה',edit:'שינוי',loading:'טוען את טופס התשלום המאובטח…',secure:'התשלום מתבצע במערכת המאובטחת של נדרים פלוס: אשראי, Google Pay, ביט או העברה בנקאית. פרטי התשלום לא נשמרים אצלנו.',pay:a=>`תרומה של ${a} ₪`,paying:'מעבד את התרומה…',
+ he:{payh:'תרומה',amtq:'סכום התרומה (₪)',other:'סכום אחר',otherChip:'אחר',fn:'שם מלא',ph:'טלפון נייד',ml:'אימייל',next:'המשך לתשלום',sumlbl:'סכום לתרומה',edit:'שינוי',loading:'טוען את טופס התשלום המאובטח…',secure:'התשלום מתבצע במערכת המאובטחת של נדרים פלוס: אשראי, Google Pay, ביט או העברה בנקאית. פרטי התשלום לא נשמרים אצלנו.',pay:a=>`תרומה של ${a} ₪`,paying:'מעבד את התרומה…',
   e_amt:'נא לבחור סכום',e_fn:'נא למלא שם מלא',e_ph:'נא למלא מספר טלפון',e_ml:'נא למלא כתובת אימייל תקינה',e_tz:'מספר תעודת הזהות לא תקין',e_key:'מצב ניסיון: חסר קוד האימות של נדרים פלוס, לכן התשלום לא נשלח.',
   tyh:n=>`${n}, תודה שהצטרפתם למשפחה שלנו.`,tyb:a=>`התרומה שלכם בסך ${a} ₪ התקבלה. אישור יישלח אליכם במייל.`,tys:'עכשיו עזרו לנו להגיע לעוד תורמים: שלחו את הדף לחברים, לקבוצה או למשפחה.',
   test:'עותק ניסיון, מחובר לתשלום האמיתי: כל תרומה כאן מחייבת באמת.',pend:'ממתינים לאישור התשלום…',demo:'הצגת מסך התודה',tyback:'חזרה לאתר'},
- en:{payh:'Donate',amtq:'Donation amount',other:'Other amount',otherChip:'Other',fn:'Full name',ph:'Mobile phone',ml:'Email',next:'Continue to payment',sumlbl:'Your donation',edit:'Change',loading:'Loading the secure payment form…',secure:'Payment runs in the secure Nedarim Plus system: card, Google Pay, Bit or bank transfer. We never store your payment details.',pay:a=>`Donate ₪${a}`,paying:'Processing your donation…',
+ en:{payh:'Donate',amtq:'Donation amount (₪)',other:'Other amount',otherChip:'Other',fn:'Full name',ph:'Mobile phone',ml:'Email',next:'Continue to payment',sumlbl:'Your donation',edit:'Change',loading:'Loading the secure payment form…',secure:'Payment runs in the secure Nedarim Plus system: card, Google Pay, Bit or bank transfer. We never store your payment details.',pay:a=>`Donate ₪${a}`,paying:'Processing your donation…',
   e_amt:'Please choose an amount',e_fn:'Please enter your full name',e_ph:'Please enter a phone number',e_ml:'Please enter a valid email',e_tz:'That ID number is not valid',e_key:'Test mode: the Nedarim Plus validation code is missing, so no payment was sent.',
   tyh:n=>`${n}, thank you for joining our family.`,tyb:a=>`Your donation of ₪${a} has been received. A confirmation is on its way to your email.`,tys:'Now help us reach more donors: send this page to friends, a group or family.',
   test:'Test copy, connected to real payments: donations here are charged.',pend:'Waiting for the payment to be confirmed…',demo:'Show the thank-you screen',tyback:'Back to the site'}
 };
 Object.keys(PT).forEach(l=>Object.entries(PT[l]).forEach(([k,v])=>{if(typeof v==='string'&&!(k in T[l]))T[l][k]=v}));
-const pd=$('#pay'),fr=$('#nedarim');let amt=0,step=1,frameReady=false;
+const pd=$('#pay'),fr=$('#nedarim');let amt=180,step=1,frameReady=false;
 const fmt=n=>Number(n).toLocaleString('en-US');
 const P=()=>PT[L];
 function chips(){
@@ -482,6 +485,8 @@ window.addEventListener('message',e=>{let h='';try{h=new URL(e.origin).hostname}
  else if(d.Name==='PendingTransaction'){busy=true;$('#err2').textContent='';$('#pend').hidden=false}
  else if(d.Name==='TransactionResponse'){const v=d.Value||{};$('#pend').hidden=true;
   if(v.Status==='Error'){$('#err2').textContent=v.Message||'Error'}else{payMethod=v.PaymentMethod||'';busy=false;done=true;thanks()}}});
+$('#s1').addEventListener('submit',e=>{e.preventDefault();$('#next').click()});
+$('#s1').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();$('#next').click()}});
 $('#next').addEventListener('click',()=>{if(!check())return;$('#err2').textContent='';$('#pend').hidden=true;setStep(2);loadFrameOnce();send()});
 function thanks(){const p=P();$('#tyh').textContent=p.tyh(nm()[0]||(L==='en'?'Friend':'חברים'));$('#tyb').textContent=p.tyb(fmt(amt||180));setStep(3)}
 function openPay(){if(dlg.open)dlg.close();if(done&&frameReady){fr.contentWindow.postMessage({Name:'Reset'},'*');done=false}chips();setStep(1);loadFrameOnce();pd.showModal();document.body.classList.add('locked')}
